@@ -1,1 +1,275 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Referências | DevTrilha</title><link rel="stylesheet" href="style.css"><body><aside><a class="brand" href="index.html"><i data-lucide="terminal"></i>DevTrilha</a><nav><small>Curso</small><a class="" href="index.html"><i data-lucide="layout-dashboard"></i>Visão geral</a><a class="" href="plano.html"><i data-lucide="map"></i>Planejamento</a><a class="" href="basico.html"><i data-lucide="braces"></i>Básico</a><a class="" href="intermediario.html"><i data-lucide="blocks"></i>Intermediário</a><a class="" href="avancado.html"><i data-lucide="layers"></i>Avançado</a><small>Prática</small><a class="" href="lab.html"><i data-lucide="flask-conical"></i>Laboratório</a><a class="" href="atividades.html"><i data-lucide="list-checks"></i>Atividades</a><a class="" href="projeto.html"><i data-lucide="rocket"></i>Projeto final</a><small>Materiais</small><a class="active" href="referencias.html"><i data-lucide="library"></i>Referências</a></nav><div class="status">Seu progresso <b id="percent"></b><progress max="4"></progress><div id="count"></div></div></aside><main><header><strong><i data-lucide="github"></i> GitHub / Referências</strong><button id="theme" aria-label="Alternar tema"><i data-lucide="sun"></i></button></header><article><small>JavaScript • Referências</small><h1>Biblioteca de estudos</h1><p>Consulte documentação, livros e canais por etapa do projeto.</p><a class="row" href="https://docs.github.com/pt/rest/users/users#get-a-user"><span class="tile"><i data-lucide="globe"></i></span><div><small>Documentação</small><strong>GitHub · Usuários</strong><p>Consulte o formato do perfil e os códigos HTTP.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://docs.github.com/pt/rest/repos/repos#list-repositories-for-a-user"><span class="tile"><i data-lucide="globe"></i></span><div><small>Documentação</small><strong>GitHub · Repositórios</strong><p>Compare a listagem pública com os detalhes de um projeto.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://docs.github.com/pt/rest/using-the-rest-api/rate-limits-for-the-rest-api"><span class="tile"><i data-lucide="globe"></i></span><div><small>Documentação</small><strong>GitHub · Limites de uso</strong><p>Entenda cotas e cabeçalhos de resposta.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch"><span class="tile"><i data-lucide="globe"></i></span><div><small>Guia</small><strong>MDN · Usando Fetch</strong><p>Revise promessas e a leitura do JSON.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules"><span class="tile"><i data-lucide="globe"></i></span><div><small>Guia</small><strong>MDN · Módulos JavaScript</strong><p>Pratique import e export.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://braziljs.github.io/eloquente-javascript/"><span class="tile"><i data-lucide="book-open"></i></span><div><small>Livro gratuito · PT</small><strong>Eloquent JavaScript · Marijn Haverbeke</strong><p>Básico e intermediário. Leia sobre DOM e eventos na tradução comunitária.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://eloquentjavascript.net/11_async.html"><span class="tile"><i data-lucide="book-open"></i></span><div><small>Livro gratuito · EN</small><strong>Eloquent JavaScript · 4ª edição</strong><p>Marijn Haverbeke explica programação assíncrona no capítulo 11.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://github.com/getify/You-Dont-Know-JS"><span class="tile"><i data-lucide="book-open"></i></span><div><small>Livros gratuitos · EN</small><strong>You Don’t Know JS Yet · Kyle Simpson</strong><p>Avançado. Estude escopo e closures para entender o estado da busca.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1"><span class="tile"><i data-lucide="youtube"></i></span><div><small>YouTube · PT</small><strong>Curso em Vídeo</strong><p>Comece com Gustavo Guanabara pelo curso de JavaScript.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://www.youtube.com/@Origamid"><span class="tile"><i data-lucide="youtube"></i></span><div><small>YouTube · PT</small><strong>Origamid</strong><p>Procure aulas sobre DOM, fetch e módulos.</p></div><i data-lucide="arrow-up-right"></i></a><a class="row" href="https://www.youtube.com/@rocketseat"><span class="tile"><i data-lucide="youtube"></i></span><div><small>YouTube · PT</small><strong>Rocketseat</strong><p>Aprofunde o estudo de APIs e JavaScript assíncrono.</p></div><i data-lucide="arrow-up-right"></i></a></article></main><script src="icons.js"></script><script>const page=8,urls=['index.html', 'plano.html', 'basico.html', 'intermediario.html', 'avancado.html', 'lab.html', 'atividades.html', 'projeto.html', 'referencias.html']</script><script src="site.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Encontre a documentação, os livros e os vídeos que acompanham a trilha."
+    />
+    <title>Biblioteca de estudos | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="referencias">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"
+          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a aria-current="page" data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Referências</span>
+        </div>
+        <div class="tools">
+          <button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">JavaScript · Referências</div>
+          <h1>Biblioteca de estudos</h1>
+          <p>Encontre a documentação, os livros e os vídeos que acompanham a trilha.</p>
+        </div>
+        <h2>Para a aula de busca de perfis</h2>
+        <div class="resources">
+          <a
+            class="resource"
+            href="https://api.github.com/users/octocat"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="braces" aria-hidden="true"></i>
+            <div>
+              <strong>GitHub Users API</strong
+              ><span>Inspecione o JSON de octocat. Troque o login na URL para consultar outra conta.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://docs.github.com/en/rest/users/users?apiVersion=2022-11-28"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="github" aria-hidden="true"></i>
+            <div>
+              <strong>GitHub · Documentação oficial</strong
+              ><span>Veja a rota Get a user, os códigos de resposta e os campos disponíveis.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="globe" aria-hidden="true"></i>
+            <div><strong>MDN · Fetch API</strong><span>Entenda o pedido HTTP e o objeto Response.</span></div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="globe" aria-hidden="true"></i>
+            <div>
+              <strong>MDN · async e await</strong
+              ><span>Confira como funções assíncronas devolvem promessas.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a class="resource" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer"
+            ><i data-lucide="notebook" aria-hidden="true"></i>
+            <div>
+              <strong>NotebookLM</strong
+              ><span>Adicione a documentação como fonte e peça perguntas sobre os dois usos de await.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://braziljs.github.io/eloquente-javascript/18_http.html#fetch"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="book-open" aria-hidden="true"></i>
+            <div>
+              <strong>JavaScript Eloquente · Marijn Haverbeke</strong
+              ><span
+                >Livro gratuito em português. No capítulo 18, compare fetch com a requisição da aula.</span
+              >
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i
+          ></a>
+        </div>
+        <h2>Documentação e guias</h2>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://docs.github.com/pt/rest/users/users#get-a-user"
+          ><span class="tile"><i data-lucide="globe"></i></span>
+          <div>
+            <small>Documentação</small><strong>GitHub · Usuários</strong>
+            <p>Consulte o formato do perfil e os códigos HTTP.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://docs.github.com/pt/rest/repos/repos#list-repositories-for-a-user"
+          ><span class="tile"><i data-lucide="globe"></i></span>
+          <div>
+            <small>Documentação</small><strong>GitHub · Repositórios</strong>
+            <p>Compare a listagem pública com os detalhes de um projeto.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://docs.github.com/pt/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+          ><span class="tile"><i data-lucide="globe"></i></span>
+          <div>
+            <small>Documentação</small><strong>GitHub · Limites de uso</strong>
+            <p>Entenda cotas e cabeçalhos de resposta.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch"
+          ><span class="tile"><i data-lucide="globe"></i></span>
+          <div>
+            <small>Guia</small><strong>MDN · Usando Fetch</strong>
+            <p>Revise promessas e a leitura do JSON.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules"
+          ><span class="tile"><i data-lucide="globe"></i></span>
+          <div>
+            <small>Guia</small><strong>MDN · Módulos JavaScript</strong>
+            <p>Pratique import e export.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i
+        ></a>
+        <h2>Livros</h2>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://braziljs.github.io/eloquente-javascript/"
+          ><span class="tile"><i data-lucide="book-open"></i></span>
+          <div>
+            <small>Livro gratuito · PT</small><strong>Eloquent JavaScript · Marijn Haverbeke</strong>
+            <p>Básico e intermediário. Leia sobre DOM e eventos na tradução da BrazilJS.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://eloquentjavascript.net/11_async.html"
+          ><span class="tile"><i data-lucide="book-open"></i></span>
+          <div>
+            <small>Livro gratuito · EN</small><strong>Eloquent JavaScript · 4ª edição</strong>
+            <p>Marijn Haverbeke explica programação assíncrona no capítulo 11.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://github.com/getify/You-Dont-Know-JS"
+          ><span class="tile"><i data-lucide="book-open"></i></span>
+          <div>
+            <small>Livros gratuitos · EN</small><strong>You Don’t Know JS Yet · Kyle Simpson</strong>
+            <p>Avançado. Estude escopo e closures para entender o estado da busca.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i
+        ></a>
+        <h2>YouTube</h2>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row"
+          href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1"
+          ><span class="tile"><i data-lucide="youtube"></i></span>
+          <div>
+            <small>YouTube · PT</small><strong>Curso em Vídeo</strong>
+            <p>Comece com Gustavo Guanabara pelo curso de JavaScript.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a target="_blank" rel="noopener noreferrer" class="row" href="https://www.youtube.com/@Origamid"
+          ><span class="tile"><i data-lucide="youtube"></i></span>
+          <div>
+            <small>YouTube · PT</small><strong>Origamid</strong>
+            <p>Procure aulas sobre DOM, fetch e módulos.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i></a
+        ><a target="_blank" rel="noopener noreferrer" class="row" href="https://www.youtube.com/@rocketseat"
+          ><span class="tile"><i data-lucide="youtube"></i></span>
+          <div>
+            <small>YouTube · PT</small><strong>Rocketseat</strong>
+            <p>Aprofunde o estudo de APIs e JavaScript assíncrono.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i
+        ></a>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

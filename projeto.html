@@ -1,1 +1,148 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projeto final | DevTrilha</title><link rel="stylesheet" href="style.css"><body><aside><a class="brand" href="index.html"><i data-lucide="terminal"></i>DevTrilha</a><nav><small>Curso</small><a class="" href="index.html"><i data-lucide="layout-dashboard"></i>Visão geral</a><a class="" href="plano.html"><i data-lucide="map"></i>Planejamento</a><a class="" href="basico.html"><i data-lucide="braces"></i>Básico</a><a class="" href="intermediario.html"><i data-lucide="blocks"></i>Intermediário</a><a class="" href="avancado.html"><i data-lucide="layers"></i>Avançado</a><small>Prática</small><a class="" href="lab.html"><i data-lucide="flask-conical"></i>Laboratório</a><a class="" href="atividades.html"><i data-lucide="list-checks"></i>Atividades</a><a class="active" href="projeto.html"><i data-lucide="rocket"></i>Projeto final</a><small>Materiais</small><a class="" href="referencias.html"><i data-lucide="library"></i>Referências</a></nav><div class="status">Seu progresso <b id="percent"></b><progress max="4"></progress><div id="count"></div></div></aside><main><header><strong><i data-lucide="github"></i> GitHub / Projeto final</strong><button id="theme" aria-label="Alternar tema"><i data-lucide="sun"></i></button></header><article><small>JavaScript • Projeto final</small><h1>Entregue o teste técnico</h1><p>Implemente sua versão e valide cada requisito.</p><a class="row" href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/85c52a22.zip"><span class="tile"><i data-lucide="download"></i></span><div><small></small><strong>Baixar o ZIP inicial da aula</strong><p>HTML e CSS originais do curso.</p></div><i data-lucide="arrow-up-right"></i></a><section><h2>Monte sua entrega</h2><p>Extraia o ZIP. Abra a pasta no VS Code com Live Server. Mantenha o HTML e o CSS como base. Crie main.js para eventos, api.js para a rede e uma função para desenhar os cartões. Registre no README as escolhas de ordenação e tratamento de erros.</p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check0"> Busque octocat com Enter e com clique. Compare os cinco dados com o perfil público.</label></p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check1"> Limpe o campo. Confirme na aba Rede que nenhuma requisição saiu.</label></p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check2"> Teste uma conta com mais de dez projetos. Compare datas, linguagem, estrelas, forks e observadores.</label></p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check3"> Simule modo offline nas ferramentas do navegador. Restaure a conexão e tente novamente.</label></p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check4"> Com rede lenta, troque o login antes do fim. Apenas o segundo perfil deve aparecer.</label></p><p><label style="font:inherit;letter-spacing:0;text-transform:none"><input type="checkbox" id="check5"> Teste navegação por Tab, tela de 360 px e preferência por movimento reduzido.</label></p></section><details><summary>Comparar com a solução do laboratório</summary><p><a class="accent" href="lab.js">Interface e estados</a> · <a class="accent" href="api.js">Consultas HTTP</a></p></details><a class="btn" href="referencias.html">Referências<i data-lucide="arrow-right"></i></a></article></main><script src="icons.js"></script><script>const page=7,urls=['index.html', 'plano.html', 'basico.html', 'intermediario.html', 'avancado.html', 'lab.html', 'atividades.html', 'projeto.html', 'referencias.html']</script><script src="site.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Construa sua versão e confira os requisitos do teste técnico." />
+    <title>Entregue o teste técnico | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="projeto">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"
+          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a aria-current="page" data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Projeto final</span>
+        </div>
+        <div class="tools">
+          <button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">JavaScript · Projeto final</div>
+          <h1>Entregue o teste técnico</h1>
+          <p>Construa sua versão e confira os requisitos do teste técnico.</p>
+        </div>
+        <a class="row" href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/85c52a22.zip"
+          ><span class="tile"><i data-lucide="download"></i></span>
+          <div>
+            <small></small><strong>Baixar o ZIP inicial da aula</strong>
+            <p>HTML e CSS originais do curso.</p>
+          </div>
+          <i data-lucide="arrow-up-right"></i
+        ></a>
+        <section>
+          <h2>Monte sua entrega</h2>
+          <p>
+            Extraia o ZIP. Abra a pasta no VS Code com Live Server. Mantenha o HTML e o CSS como base. Crie
+            main.js para eventos, api.js para a rede e uma função para desenhar os cartões. Registre no README
+            as escolhas de ordenação e tratamento de erros.
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check0" /> Busque octocat com Enter e com clique. Compare os cinco
+              dados com o perfil público.</label
+            >
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check1" /> Limpe o campo. Confirme na aba Rede que nenhuma
+              requisição saiu.</label
+            >
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check2" /> Teste uma conta com mais de dez projetos. Compare datas,
+              linguagem, estrelas, forks e observadores.</label
+            >
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check3" /> Simule modo offline nas ferramentas do navegador.
+              Restaure a conexão e tente novamente.</label
+            >
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check4" /> Com rede lenta, troque o login antes do fim. Apenas o
+              segundo perfil deve aparecer.</label
+            >
+          </p>
+          <p>
+            <label style="font: inherit; letter-spacing: 0; text-transform: none"
+              ><input type="checkbox" id="check5" /> Teste navegação por Tab, tela de 360 px e preferência por
+              movimento reduzido.</label
+            >
+          </p>
+        </section>
+        <details>
+          <summary>Comparar com a solução do laboratório</summary>
+          <p>
+            <a class="accent" href="lab.js">Interface e estados</a> ·
+            <a class="accent" href="api.js">Consultas HTTP</a>
+          </p>
+        </details>
+        <a class="btn" href="referencias.html">Referências<i data-lucide="arrow-right"></i></a>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

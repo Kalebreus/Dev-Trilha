@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Use fetch e async/await para exibir a foto, o nome e a biografia de uma conta pública."
+    />
+    <title>Buscando os dados do usuário pela API do GitHub | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="busca.css" />
+    <link rel="stylesheet" href="desafio.css" />
+  </head>
+  <body data-page="busca">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a aria-current="page" data-route="busca" href="busca.html"
+          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Busca de perfis</span>
+        </div>
+        <div class="tools">
+          <a href="#apoio" class="material-link" title="Material da aula" aria-label="Material da aula"
+            ><i data-lucide="folder-down" aria-hidden="true"></i>Materiais</a
+          ><button
+            id="fav"
+            type="button"
+            class="icon-btn"
+            aria-label="Favoritar aula"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i></button
+          ><button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">
+            Aula 03 de 05 <span>·</span> Básico<span>·</span>
+            <i data-lucide="clock-3" aria-hidden="true"></i> 15 min
+          </div>
+          <h1>Buscando os dados do usuário pela API do GitHub</h1>
+          <p>Use fetch e async/await para exibir a foto, o nome e a biografia de uma conta pública.</p>
+        </div>
+        <div class="steps" id="etapas" role="group" aria-label="Etapas da aula">
+          <button data-step="login" aria-pressed="true"><span>1</span>Login</button>
+          <button data-step="requisicao" aria-pressed="false"><span>2</span>Requisição</button>
+          <button data-step="json" aria-pressed="false"><span>3</span>JSON</button>
+          <button data-step="perfil" aria-pressed="false"><span>4</span>Perfil</button>
+          <button data-step="desafio" aria-pressed="false"><span>5</span>Desafio</button>
+        </div>
+        <div class="workspace">
+          <div class="lesson-content">
+            <div data-part="login">
+              <h2 tabindex="-1">Do login à URL</h2>
+              <p>
+                A API é o ponto de contato entre o seu código e o GitHub. Para pedir um perfil, use o
+                <strong>login</strong> da conta. Por exemplo, o login de The Octocat é <code>octocat</code>.
+              </p>
+              <p>
+                Na rota <code>/users/{username}</code>, substitua <code>{username}</code> pelo login sem o @.
+                <code>trim()</code> remove espaços nas pontas e <code>encodeURIComponent</code> prepara o
+                valor para entrar na URL.
+              </p>
+              <pre>
+const entrada = " octocat "
+const login = entrada.trim()
+const base = "https://api.github.com/users/"
+const url = base + encodeURIComponent(login)</pre
+              >
+              <div class="hint">
+                <i data-lucide="lightbulb"></i>
+                <p>
+                  <strong>Sua vez</strong> Busque <code>octocat</code> na prévia. Confira se o caminho exibido
+                  é <code>/users/octocat</code>.
+                </p>
+              </div>
+            </div>
+            <div data-part="requisicao" hidden>
+              <h2 tabindex="-1">Faça a requisição</h2>
+              <p>
+                Uma requisição <code>GET</code> pede dados. É o método padrão de <code>fetch(url)</code>.
+                Dentro de uma função <code>async</code>, o primeiro <code>await</code> espera a resposta HTTP
+                sem travar a página.
+              </p>
+              <pre>
+async function consultar(url) {
+  const resposta = await fetch(url)
+  if (!resposta.ok) {
+    throw Error("HTTP " + resposta.status)
+  }
+  return resposta
+}</pre
+              >
+              <p>
+                O GitHub responde com <code>200</code> quando encontra o perfil. Um <code>404</code> também
+                chega como resposta, com <code>ok</code> falso. Já uma falha de conexão rejeita a promessa e
+                precisa de <code>catch</code>.
+              </p>
+              <div class="hint">
+                <i data-lucide="flask-conical"></i>
+                <p>
+                  <strong>Sua vez</strong> Simule o erro 404 e volte a “Completo”. As simulações não gastam a
+                  cota da API, normalmente de 60 requisições por hora por IP sem autenticação.
+                </p>
+              </div>
+            </div>
+            <div data-part="json" hidden>
+              <h2 tabindex="-1">Leia os dados do usuário</h2>
+              <p>
+                O corpo da resposta vem em JSON, um formato de texto. O segundo <code>await</code> espera
+                <code>resposta.json()</code> ler esse texto e convertê-lo em um objeto JavaScript.
+              </p>
+              <pre>
+async function buscar(url) {
+  const resposta = await consultar(url)
+  const usuario = await resposta.json()
+  return usuario
+}</pre
+              >
+              <p>
+                Localize <code>avatar_url</code> (endereço da foto), <code>name</code> (nome público) e
+                <code>bio</code> (biografia). A prévia recorta os campos usados nesta aula.
+              </p>
+              <div class="hint">
+                <i data-lucide="braces"></i>
+                <p>
+                  <strong>Sua vez</strong> Selecione “Sem bio”. Qual valor aparece no JSON? Tente prever o
+                  texto do cartão antes de clicar em “Perfil”.
+                </p>
+              </div>
+            </div>
+            <div data-part="perfil" hidden>
+              <h2 tabindex="-1">Monte o cartão</h2>
+              <p>
+                Crie os elementos da página e preencha cada um com um campo do objeto. Use
+                <code>textContent</code> para mostrar o texto da bio sem interpretá-lo como HTML.
+              </p>
+              <pre>
+function mostrarPerfil(usuario) {
+  const foto = document.createElement("img")
+  foto.src = usuario.avatar_url
+  foto.alt = "Foto de " + usuario.login
+  const nome = document.createElement("h2")
+  nome.textContent = usuario.name || usuario.login
+  const bio = document.createElement("p")
+  bio.textContent = usuario.bio || "Sem biografia."
+  saida.replaceChildren(foto, nome, bio)
+}</pre
+              >
+              <p>
+                O operador <code>||</code> escolhe a alternativa se o campo vier vazio ou <code>null</code>. A
+                variável <code>saida</code> aponta para <code>.profile-results</code> no HTML.
+              </p>
+              <div class="hint">
+                <i data-lucide="code-2"></i>
+                <p>
+                  <strong>Sua vez</strong> No <a href="#arquivos">projeto para baixar</a>, troque “Sem
+                  biografia.” por uma mensagem sua. Teste com um perfil sem bio.
+                </p>
+              </div>
+            </div>
+          </div>
+          <section id="preview" aria-label="Busca interativa">
+            <div class="flex preview-heading">
+              <h2><i data-lucide="square-terminal"></i>Prévia interativa</h2>
+              <div class="switch" role="group" aria-label="Visualização do resultado">
+                <button data-view="profile" aria-pressed="true">Perfil</button
+                ><button data-view="json" aria-pressed="false">JSON</button>
+              </div>
+            </div>
+            <form class="search" id="search">
+              <label for="input-search">Login do GitHub</label>
+              <div>
+                <div class="input-wrap">
+                  <i data-lucide="github"></i
+                  ><input
+                    type="search"
+                    id="input-search"
+                    placeholder="Ex. octocat"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  />
+                </div>
+                <button class="btn" id="btn-search" type="submit"><i data-lucide="search"></i>Buscar</button>
+              </div>
+            </form>
+            <div class="http"><span id="route"></span><span id="status"></span></div>
+            <div class="profile-results" aria-live="polite" aria-atomic="true"></div>
+            <div class="cases" role="group" aria-label="Exemplos simulados">
+              <span>Simular</span><button data-case="full">Completo</button
+              ><button data-case="empty">Sem bio</button><button data-case="missing">Erro 404</button>
+            </div>
+          </section>
+        </div>
+        <section id="task" hidden>
+          <h2 tabindex="-1">Complete a função de busca</h2>
+          <div id="exercise"></div>
+          <div id="passed" hidden><i data-lucide="circle-check"></i>Desafio resolvido</div>
+        </section>
+        <div class="step-actions">
+          <button id="prev"><i data-lucide="arrow-left"></i>Anterior</button>
+          <span id="counter" aria-live="polite">Etapa 1 de 5</span>
+          <button class="btn" id="next"><span>Próxima etapa</span><i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="support" id="apoio" tabindex="-1">
+          <h2>Material da aula</h2>
+          <details id="arquivos" open>
+            <summary><i data-lucide="folder-down" aria-hidden="true"></i>Arquivos do projeto</summary>
+            <p>
+              Extraia o ZIP e abra <code>index.html</code> no navegador ou pelo Live Server. Em
+              <code>index.js</code>, acompanhe a função <code>buscar</code> até a chamada de
+              <code>mostrarPerfil</code>. O arquivo completo reúne os conceitos das etapas e cancela consultas
+              anteriores.
+            </p>
+            <div class="actions">
+              <a class="btn" download href="busca-perfil.zip"
+                ><i data-lucide="download" aria-hidden="true"></i>Baixar projeto ZIP</a
+              ><a class="secondary" target="_blank" rel="noopener" href="exemplo/index.html"
+                >Abrir exemplo<i data-lucide="external-link" aria-hidden="true"></i
+              ></a>
+            </div>
+            <div class="files">
+              <a class="file" download href="exemplo/index.html"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>index.html<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo/index.js"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>index.js<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo/styles.css"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>styles.css<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i
+              ></a>
+            </div>
+          </details>
+          <details id="integracao">
+            <summary><i data-lucide="code-2" aria-hidden="true"></i>Como aplicar no projeto inicial</summary>
+            <p>
+              Se você começou com o ZIP do curso, mantenha os seletores e eventos da aula de fundamentos. No
+              arquivo <code>main.js</code>, substitua a função <code>buscar</code> pela versão abaixo.
+              Acrescente a função <code>mostrarPerfil</code> da etapa 4 logo depois.
+            </p>
+            <pre>
+async function buscar() {
+  const login = campo.value.trim()
+  if (!login) {
+    saida.textContent = "Digite um login."
+    return
+  }
+  saida.textContent = "Buscando…"
+  try {
+    const url = "https://api.github.com/users/" + encodeURIComponent(login)
+    const resposta = await fetch(url)
+    if (resposta.status === 404) throw Error("Usuário não encontrado.")
+    if (!resposta.ok) throw Error("HTTP " + resposta.status)
+    const usuario = await resposta.json()
+    mostrarPerfil(usuario)
+  } catch (erro) {
+    saida.textContent = erro.message
+  }
+}</pre
+            >
+            <p>
+              Teste com <code>octocat</code>. Em seguida, pesquise outra conta e verifique se a foto anterior
+              desapareceu. Para lidar com várias buscas rápidas, compare sua versão com o
+              <code>index.js</code> acima.
+            </p>
+          </details>
+          <details id="fontes">
+            <summary><i data-lucide="library" aria-hidden="true"></i>Links, livro e vídeo</summary>
+            <div class="resources">
+              <a
+                class="resource"
+                href="https://api.github.com/users/octocat"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="braces" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Users API</strong
+                  ><span
+                    >Inspecione o JSON de octocat. Troque o login na URL para consultar outra conta.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://docs.github.com/en/rest/users/users?apiVersion=2022-11-28"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub · Documentação oficial</strong
+                  ><span>Veja a rota Get a user, os códigos de resposta e os campos disponíveis.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Fetch API</strong><span>Entenda o pedido HTTP e o objeto Response.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · async e await</strong
+                  ><span>Confira como funções assíncronas devolvem promessas.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="gauge" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub · Limites da API</strong
+                  ><span>Aprenda a identificar a cota restante pelas informações da resposta.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://notebooklm.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="notebook" aria-hidden="true"></i>
+                <div>
+                  <strong>NotebookLM</strong
+                  ><span
+                    >Adicione a documentação como fonte e peça perguntas sobre os dois usos de await.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://braziljs.github.io/eloquente-javascript/18_http.html#fetch"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>JavaScript Eloquente · Marijn Haverbeke</strong
+                  ><span
+                    >Livro gratuito em português. No capítulo 18, compare fetch com a requisição da
+                    aula.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Curso em Vídeo · Gustavo Guanabara</strong
+                  ><span>Na playlist de JavaScript, reveja a aula 10 sobre eventos DOM.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i
+              ></a>
+            </div>
+            <a class="back" href="referencias.html"
+              >Toda a biblioteca<i data-lucide="arrow-right" aria-hidden="true"></i
+            ></a>
+          </details>
+          <details id="notas">
+            <summary>
+              <i data-lucide="notebook-pen" aria-hidden="true"></i>Minhas anotações e avaliação
+            </summary>
+            <p>Suas anotações e sua avaliação ficam apenas neste navegador.</p>
+            <label for="note">Comentários sobre a aula</label
+            ><textarea id="note" rows="4" placeholder="O que aprendi? Que dúvida quero rever?"></textarea>
+            <div class="flex">
+              <div class="stars" role="group" aria-label="Avaliar aula">
+                <button class="star" type="button" data-star="1" aria-label="1 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="2" aria-label="2 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="3" aria-label="3 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="4" aria-label="4 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="5" aria-label="5 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="saved" role="status"></span>
+            </div>
+          </details>
+        </div>
+        <footer class="lesson-nav">
+          <a class="back" href="basico.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Fundamentos</a
+          >
+          <div class="actions">
+            <a id="skip" href="intermediario.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="intermediario.html">
+              Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+    <script type="module" src="busca.js"></script>
+  </body>
+</html>

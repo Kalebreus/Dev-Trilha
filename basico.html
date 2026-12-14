@@ -1,21 +1,168 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Básico | DevTrilha</title><link rel="stylesheet" href="style.css"><body><aside><a class="brand" href="index.html"><i data-lucide="terminal"></i>DevTrilha</a><nav><small>Curso</small><a class="" href="index.html"><i data-lucide="layout-dashboard"></i>Visão geral</a><a class="" href="plano.html"><i data-lucide="map"></i>Planejamento</a><a class="active" href="basico.html"><i data-lucide="braces"></i>Básico</a><a class="" href="intermediario.html"><i data-lucide="blocks"></i>Intermediário</a><a class="" href="avancado.html"><i data-lucide="layers"></i>Avançado</a><small>Prática</small><a class="" href="lab.html"><i data-lucide="flask-conical"></i>Laboratório</a><a class="" href="atividades.html"><i data-lucide="list-checks"></i>Atividades</a><a class="" href="projeto.html"><i data-lucide="rocket"></i>Projeto final</a><small>Materiais</small><a class="" href="referencias.html"><i data-lucide="library"></i>Referências</a></nav><div class="status">Seu progresso <b id="percent"></b><progress max="4"></progress><div id="count"></div></div></aside><main><header><strong><i data-lucide="github"></i> GitHub / Básico</strong><button id="theme" aria-label="Alternar tema"><i data-lucide="sun"></i></button></header><article><small>JavaScript • Básico</small><h1>Do formulário ao perfil</h1><p>Conecte o HTML à API usando eventos, fetch e async/await.</p><section><h2>O caminho do dado</h2><p>O arquivo inicial já contém <code>#input-search</code>, <code>#btn-search</code> e <code>.profile-results</code>. O símbolo # identifica um id e o ponto identifica uma classe. Crie main.js ao lado do HTML e carregue-o com <code>&lt;script type="module" src="./main.js"&gt;&lt;/script&gt;</code>. Módulos aguardam a leitura do HTML.</p><details><summary>Ver exemplo em JavaScript</summary><pre>const campo = document.querySelector(&quot;#input-search&quot;)
-const saida = document.querySelector(&quot;.profile-results&quot;)
-document.querySelector(&quot;#btn-search&quot;).onclick = buscar
-campo.onkeydown = evento =&gt; {
-  if (evento.key === &quot;Enter&quot;) buscar()
-}</pre></details></section><section><h2>Espere a resposta</h2><p>Um login identifica uma conta. O nome de exibição pode se repetir. fetch devolve uma promessa. O primeiro await espera os cabeçalhos e o segundo espera a leitura do JSON, que vira um objeto JavaScript. Um 404 ainda é uma resposta HTTP, por isso testamos o status. Acrescente esta função ao mesmo arquivo.</p><details><summary>Ver exemplo em JavaScript</summary><pre>async function buscar() {
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Leia o login, valide a entrada e responda ao clique e à tecla Enter." />
+    <title>Do formulário ao JavaScript | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="basico">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a aria-current="page" data-route="basico" href="basico.html"
+          ><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"
+          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Fundamentos</span>
+        </div>
+        <div class="tools">
+          <button
+            id="fav"
+            type="button"
+            class="icon-btn"
+            aria-label="Favoritar aula"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i></button
+          ><button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">Aula 02 de 05 <span>·</span> Básico</div>
+          <h1>Do formulário ao JavaScript</h1>
+          <p>Leia o login, valide a entrada e responda ao clique e à tecla Enter.</p>
+        </div>
+        <section>
+          <h2>Encontre os três elementos</h2>
+          <p>
+            O DOM é a representação da página que o JavaScript pode consultar e modificar. No
+            <a href="projeto.html">projeto inicial</a>, o campo e o botão têm um <code>id</code> e a saída tem
+            uma <code>class</code>. Por isso o seletor começa com <code>#</code> ou <code>.</code>.
+          </p>
+          <p>
+            Crie <code>main.js</code> ao lado do HTML inicial. Antes de <code>&lt;/body&gt;</code>, insira
+            <code>&lt;script type="module" src="./main.js"&gt;&lt;/script&gt;</code>. Abra o projeto pelo Live
+            Server.
+          </p>
+          <details open>
+            <summary>Seletores em main.js</summary>
+            <pre>
+const campo = document.querySelector('#input-search')
+const botao = document.querySelector('#btn-search')
+const saida = document.querySelector('.profile-results')</pre
+            >
+          </details>
+        </section>
+        <section>
+          <h2>Leia o valor no momento da busca</h2>
+          <p>
+            Se você ler <code>campo.value</code> ao abrir a página, o campo ainda estará vazio. Leia dentro da
+            função para obter o que a pessoa acabou de digitar. Acrescente este trecho em
+            <code>main.js</code>.
+          </p>
+          <details open>
+            <summary>Eventos de clique e teclado</summary>
+            <pre>
+botao.addEventListener('click', buscar)
+campo.addEventListener('keydown', evento =&gt; {
+  if (evento.key === 'Enter') buscar()
+})
+
+function buscar() {
   const login = campo.value.trim()
-  if (!login) return saida.textContent = &quot;Digite um login&quot;
-  saida.textContent = &quot;Buscando…&quot;
-  try {
-    const r = await fetch(&quot;https://api.github.com/users/&quot; + encodeURIComponent(login))
-    if (r.status === 404) throw Error(&quot;Conta não encontrada&quot;)
-    if (!r.ok) throw Error(&quot;HTTP &quot; + r.status)
-    const u = await r.json()
-    saida.textContent = u.name || u.login
-  } catch (erro) { saida.textContent = erro.message }
-}</pre></details></section><section><h2>Monte o cartão</h2><p>Troque a atribuição do nome pelo trecho abaixo. followers conta quem segue a pessoa. following conta quem ela segue. textContent trata a bio como texto, mesmo quando contém tags HTML.</p><details><summary>Ver exemplo em JavaScript</summary><pre>const foto = document.createElement(&quot;img&quot;)
-foto.src = u.avatar_url
-foto.alt = u.login
-foto.width = 90
-saida.replaceChildren(foto, u.name || u.login, &quot; · &quot;, u.bio || &quot;Sem bio&quot;, &quot; · Seguidores &quot;, String(u.followers), &quot; · Seguindo &quot;, String(u.following))</pre></details></section><button class="btn" id="done">Concluir e avançar →</button></article></main><script src="icons.js"></script><script>const page=2,urls=['index.html', 'plano.html', 'basico.html', 'intermediario.html', 'avancado.html', 'lab.html', 'atividades.html', 'projeto.html', 'referencias.html']</script><script src="site.js"></script></body></html>
+  if (!login) {
+    saida.textContent = 'Digite um login.'
+    return
+  }
+  saida.textContent = 'Login escolhido: ' + login
+}</pre
+            >
+          </details>
+        </section>
+        <section>
+          <h2>Confira o resultado</h2>
+          <p>
+            Digite apenas espaços e pressione Enter. Depois digite <code> octocat </code> e clique em Buscar.
+            O primeiro teste deve pedir um login e o segundo deve mostrar
+            <strong>Login escolhido: octocat</strong>. Nenhum deles consulta a rede ainda.
+          </p>
+          <p>
+            Na aula seguinte você usará esse valor para montar o endereço da API. O exemplo para download usa
+            um formulário com o evento <code>submit</code>, que reúne clique e Enter em um único lugar.
+          </p>
+        </section>
+        <footer class="lesson-nav">
+          <a class="back" href="plano.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Planejamento</a
+          >
+          <div class="actions">
+            <a id="skip" href="busca.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="busca.html">
+              Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

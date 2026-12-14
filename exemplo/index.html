@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busca de perfis do GitHub | DevTrilha</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="marca"><span aria-hidden="true">&gt;_</span> DevTrilha</div>
+      <h1>Busca de perfis do GitHub</h1>
+      <p>Consulte a foto, o nome e a biografia de uma conta pública.</p>
+      <form>
+        <label for="input-search">Nome de usuário</label>
+        <input id="input-search" type="search" placeholder="Ex. octocat"
+               autocapitalize="none" spellcheck="false" autocomplete="off">
+        <button id="btn-search" type="submit">Buscar</button>
+      </form>
+      <div class="profile-results" role="status" aria-atomic="true">
+        Experimente buscar por <code>octocat</code> ou pelo seu login, sem o @.
+      </div>
+    </main>
+  </body>
+</html>
