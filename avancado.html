@@ -32,12 +32,14 @@
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
         ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
-        ><a data-route="repositorios" href="repositorios.html"
-          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="repositorios" href="repositorios.html"><span class="number">05</span>Repositórios</a
         ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
         ><a aria-current="page" data-route="avancado" href="avancado.html"
           ><span class="number">07</span>Erros e limites</a
         >
+        <a data-route="pages" href="pages.html"
+          ><span class="number">08</span>GitHub Pages<span class="dot" title="Nova aula"></span
+        ></a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -51,7 +53,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="8" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -89,7 +91,7 @@
       </header>
       <article id="conteudo">
         <div class="intro">
-          <div class="eyebrow">Aula 07 de 07 <span>·</span> Avançado</div>
+          <div class="eyebrow">Aula 07 de 08 <span>·</span> Avançado</div>
           <h1>Erros e buscas simultâneas</h1>
           <p>Lide com limites de uso e respostas fora de ordem.</p>
         </div>
@@ -161,8 +163,8 @@ for (let i = 0; i &lt; repos.length; i += 3) {
             ><i data-lucide="arrow-left" aria-hidden="true"></i>Estatísticas</a
           >
           <div class="actions">
-            <a id="skip" href="lab.html">Avançar sem concluir</a
-            ><button class="btn" id="done" data-next="lab.html">
+            <a id="skip" href="pages.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="pages.html">
               Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
             </button>
           </div>

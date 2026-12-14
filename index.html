@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Aprenda a consumir uma API com JavaScript, do primeiro clique à exibição de perfis e repositórios."
+      content="Aprenda a consultar a API do GitHub com JavaScript, exibir perfis e publicar seu projeto na web."
     />
     <title>Visualizador de perfil do GitHub | DevTrilha</title>
     <link rel="icon" href="assets/terminal.svg" />
@@ -35,10 +35,12 @@
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
         ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
-        ><a data-route="repositorios" href="repositorios.html"
-          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="repositorios" href="repositorios.html"><span class="number">05</span>Repositórios</a
         ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
         ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
+        <a data-route="pages" href="pages.html"
+          ><span class="number">08</span>GitHub Pages<span class="dot" title="Nova aula"></span
+        ></a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -52,7 +54,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="8" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -84,12 +86,12 @@
           <span class="eyebrow">JavaScript &nbsp;/&nbsp; Projeto 01</span>
           <h1>Visualizador de<br />perfil do GitHub</h1>
           <p>
-            Aprenda a consumir uma API com JavaScript, do primeiro clique à exibição de perfis e repositórios.
+            Aprenda a consultar a API do GitHub com JavaScript, exibir perfis e publicar seu projeto na web.
           </p>
           <div class="actions">
             <a id="resume" class="btn" href="plano.html"
               ><span>Começar trilha</span><i data-lucide="arrow-right" aria-hidden="true"></i></a
-            ><a href="repositorios.html" class="hero-link"
+            ><a href="pages.html" class="hero-link"
               >Abrir aula nova <i data-lucide="arrow-up-right" aria-hidden="true"></i
             ></a>
           </div>
@@ -182,7 +184,7 @@
           <a href="repositorios.html"
             ><span class="tile"><i data-lucide="folder-git-2" aria-hidden="true"></i></span>
             <div>
-              <small>05 · Intermediário <span class="badge">Nova</span></small
+              <small>05 · Intermediário</small
               ><strong>Buscando os repositórios do usuário pela API do GitHub</strong>
               <p>
                 Use async/await e map() para transformar uma lista de projetos em cartões responsivos com CSS
@@ -233,6 +235,26 @@
             data-book="avancado"
             type="button"
             aria-label="Favoritar Erros e limites"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="lesson-row" data-lesson="pages">
+          <a href="pages.html"
+            ><span class="tile"><i data-lucide="cloud-upload" aria-hidden="true"></i></span>
+            <div>
+              <small>08 · Avançado <span class="badge">Nova</span></small
+              ><strong>Subindo o projeto para o GitHub Pages</strong>
+              <p>Prepare o README, envie o código com Git e teste seu site publicado.</p>
+            </div></a
+          >
+          <button
+            class="icon-btn mark"
+            data-book="pages"
+            type="button"
+            aria-label="Favoritar GitHub Pages"
             title="Favoritar aula"
             aria-pressed="false"
           >

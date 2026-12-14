@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Publique um projeto JavaScript no GitHub Pages. Gere um README, prepare o repositório e pratique o diagnóstico de erros."
+    />
+    <title>Subindo o projeto para o GitHub Pages | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="busca.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="desafio-pages.css" />
+  </head>
+  <body data-page="pages">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"><span class="number">05</span>Repositórios</a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
+        <a aria-current="page" data-route="pages" href="pages.html"
+          ><span class="number">08</span>GitHub Pages<span class="dot" title="Nova aula"></span
+        ></a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="8" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>GitHub Pages</span>
+        </div>
+        <div class="tools">
+          <a href="#apoio" class="material-link" title="Material da aula" aria-label="Material da aula"
+            ><i data-lucide="folder-down" aria-hidden="true"></i>Materiais</a
+          ><button
+            id="fav"
+            type="button"
+            class="icon-btn"
+            aria-label="Favoritar aula"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i></button
+          ><button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">
+            Aula 08 de 08 <span>·</span> Avançado <span>·</span
+            ><i data-lucide="clock-3" aria-hidden="true"></i> 45 min
+          </div>
+          <h1>Subindo o projeto para o GitHub Pages</h1>
+          <p>
+            Prepare o visualizador, escreva o README e publique uma versão que qualquer pessoa possa testar.
+          </p>
+        </div>
+        <div class="steps" id="etapas" role="group" aria-label="Etapas da aula">
+          <button id="projeto" data-step="projeto" aria-pressed="true"><span>1</span>Projeto</button>
+          <button id="readme" data-step="readme" aria-pressed="false"><span>2</span>README</button>
+          <button id="git" data-step="git" aria-pressed="false"><span>3</span>Git</button>
+          <button id="publicar" data-step="publicar" aria-pressed="false"><span>4</span>Pages</button>
+          <button id="desafio" data-step="desafio" aria-pressed="false"><span>5</span>Desafio</button>
+        </div>
+        <div class="workspace">
+          <div class="lesson-content">
+            <div data-part="projeto">
+              <h2>Qual pasta vai para o ar?</h2>
+              <p>
+                O
+                <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+                hospeda arquivos estáticos. O navegador baixa o HTML, o CSS e o JavaScript. É no navegador que
+                o visualizador consulta a API do GitHub.
+              </p>
+              <ol class="route">
+                <li>
+                  <strong
+                    >Extraia o
+                    <a href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/0e868f50.zip"
+                      >ZIP da aula</a
+                    >.</strong
+                  >
+                  Abra no VS Code a pasta que contém <code>index.html</code>, <code>README.md</code> e
+                  <code>src/</code> lado a lado.
+                </li>
+                <li>
+                  <strong>Inicie um servidor local.</strong> Use “Open with Live Server” no HTML ou rode o
+                  comando abaixo com Python 3 na pasta do projeto.
+                </li>
+              </ol>
+              <pre data-prompt="Terminal">python -m http.server 8000 --bind 127.0.0.1</pre>
+              <p>
+                Com Python, abra
+                <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer"
+                  >http://127.0.0.1:8000/</a
+                >
+                e busque <code>octocat</code>. Com Live Server, use a URL que a extensão abrir. O projeto usa
+                <code>type="module"</code>. Abrir o arquivo por duplo clique pode bloquear os imports em
+                <code>file://</code>.
+              </p>
+              <div class="hint">
+                <i data-lucide="lightbulb"></i>
+                <p>
+                  <strong>Sua vez</strong> Selecione “Pasta externa” no simulador. Por que o mesmo HTML deixa
+                  de abrir na raiz?
+                </p>
+              </div>
+            </div>
+            <div data-part="readme" hidden>
+              <h2>Escreva para quem vai testar</h2>
+              <p>
+                O
+                <a
+                  href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/048ee9d2.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >README da aula</a
+                >
+                é o ponto de partida. Em Markdown, <code>#</code> indica o título, <code>##</code> inicia uma
+                seção e <code>[texto](URL)</code> cria um link.
+              </p>
+              <ol class="route">
+                <li>
+                  <strong>Apresente o objetivo.</strong> Inclua o link da demonstração, o público e as funções
+                  implementadas.
+                </li>
+                <li>
+                  <strong>Permita repetir o teste.</strong> Documente os pré-requisitos, os comandos de
+                  execução e o resultado esperado para um login conhecido.
+                </li>
+                <li>
+                  <strong>Confira as afirmações.</strong> No ZIP, <code>githubApi.js</code> usa
+                  <code>sort=created</code>. Se você manteve a
+                  <a href="repositorios.html">versão da Aula 05</a>, escolha “Atualização” no gerador.
+                </li>
+              </ol>
+              <p>
+                Salve o arquivo como <code>README.md</code> na raiz. Revise os créditos, o nome da pasta e o
+                link após o primeiro deploy. Inclua uma captura com texto alternativo se tiver uma imagem do
+                seu projeto.
+              </p>
+              <div class="hint">
+                <i data-lucide="sparkles"></i>
+                <p>
+                  <strong>Com IA</strong> Use o <a href="#ia">roteiro de revisão</a> para localizar afirmações
+                  sem evidência e testar as correções.
+                </p>
+              </div>
+            </div>
+            <div data-part="git" hidden>
+              <h2>Do computador ao repositório</h2>
+              <p>
+                O <strong>Git</strong> controla o histórico local. O <strong>GitHub</strong> hospeda uma cópia
+                remota. O <strong>Pages</strong> entrega os arquivos de uma versão publicada.
+              </p>
+              <ol class="route">
+                <li>
+                  <strong>Prepare a conta.</strong> Instale o
+                  <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git</a>,
+                  confirme com <code>git --version</code> e configure
+                  <a href="#identidade">nome, e-mail e autenticação</a>.
+                </li>
+                <li>
+                  <strong>Começando do ZIP?</strong> Em
+                  <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">New repository</a
+                  >, escolha o proprietário, dê ao repositório o nome usado no gerador e, no plano Free,
+                  escolha <strong>Public</strong>. Deixe README, .gitignore e licença sem seleção. Clique em
+                  <strong>Create repository</strong>.
+                </li>
+                <li>
+                  <strong>Revise o envio.</strong> Execute os comandos um a um na pasta do projeto. Em
+                  <code>git diff --cached</code>, confirme que só há arquivos destinados ao público. Pressione
+                  <code>q</code> para sair do paginador.
+                </li>
+              </ol>
+              <p>
+                O <code>add</code> prepara as alterações, o <code>commit</code> registra a versão local e o
+                <code>push</code> envia os commits. Atualize a página do repositório e confira
+                <code>main</code> antes de prosseguir.
+              </p>
+              <div class="hint">
+                <i data-lucide="shield-check"></i>
+                <p>
+                  <strong>Antes de enviar</strong> Remova segredos e confirme que pode publicar o material.
+                  Tudo que chega ao navegador pode ser lido por terceiros.
+                </p>
+              </div>
+            </div>
+            <div data-part="publicar" hidden>
+              <h2>Ative o Pages e valide a entrega</h2>
+              <ol class="route">
+                <li>
+                  No repositório do visualizador, abra <strong>Settings → Pages</strong>. Em
+                  <strong>Build and deployment → Source</strong>, escolha
+                  <strong>Deploy from a branch</strong>.
+                </li>
+                <li>
+                  Em <strong>Branch</strong>, selecione <code>main</code> e <code>/(root)</code> para a
+                  estrutura do ZIP. Clique em <strong>Save</strong>. Se todos os arquivos do site estiverem em
+                  <code>docs/</code>, selecione <code>/docs</code> em seu lugar.
+                </li>
+                <li>
+                  Acompanhe a execução na aba <strong>Actions</strong>. Quando terminar com sucesso, volte a
+                  Pages e clique em <strong>Visit site</strong>. Pode levar alguns minutos até a atualização
+                  aparecer.
+                </li>
+                <li>
+                  Abra em uma janela privada. Na aba <strong>Rede</strong>, confira o HTML, os estilos e os
+                  módulos. Busque <code>octocat</code> e diferencie arquivos do site de respostas de
+                  <code>api.github.com</code>.
+                </li>
+              </ol>
+              <p>
+                Para atualizar o site, faça outro commit e envie para a mesma branch. Compare o identificador
+                do commit publicado com <code>git log -1 --oneline</code>.
+              </p>
+              <div class="hint">
+                <i data-lucide="workflow"></i>
+                <p>
+                  <strong>E o DevTrilha?</strong> Esta trilha usa
+                  <a href="engenharia.html#entrega">GitHub Actions</a> com um fluxo próprio. Mantenha a
+                  configuração da trilha e faça o exercício em seu repositório.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <section class="stage-box" id="folder-box">
+              <div class="flex preview-heading">
+                <h2><i data-lucide="folder-tree"></i>Raiz do site</h2>
+                <small class="simulation">Simulação</small>
+              </div>
+              <div class="switch choice" role="group" aria-label="Pasta de publicação">
+                <button data-folder="root" aria-pressed="true">Pasta do projeto</button>
+                <button data-folder="outer" aria-pressed="false">Pasta externa</button>
+              </div>
+              <div class="file-tree">
+                <div class="root-label">
+                  <i data-lucide="folder-open"></i><span id="origin-name">visualizador/</span
+                  ><small>raiz</small>
+                </div>
+                <div id="nested" hidden><i data-lucide="folder-open"></i>visualizador/</div>
+                <div class="entries">
+                  <div class="entry"><i data-lucide="file-code-2"></i>index.html<span>Entrada</span></div>
+                  <div><i data-lucide="file-text"></i>README.md</div>
+                  <div><i data-lucide="folder"></i>src/</div>
+                  <div class="sub"><i data-lucide="palette"></i>css/<small>4 arquivos</small></div>
+                  <div class="sub"><i data-lucide="braces"></i>js/<small>3 módulos</small></div>
+                </div>
+              </div>
+              <div class="response-line"><code>GET /index.html</code><b id="root-http">200 OK</b></div>
+              <p id="root-note" role="status">
+                O servidor encontrou a página de entrada na pasta selecionada.
+              </p>
+            </section>
+            <section class="stage-box" id="custom-box" hidden>
+              <div class="preview-heading flex">
+                <h2><i data-lucide="settings-2"></i><span id="tool-title">Gerador de README</span></h2>
+              </div>
+              <div class="inputs">
+                <label
+                  >Login do GitHub<input
+                    id="owner"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    maxlength="39"
+                    placeholder="seu-login"
+                /></label>
+                <label
+                  >Repositório<input
+                    id="repo"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    maxlength="100"
+                    value="visualizador-perfil-github"
+                /></label>
+              </div>
+              <p id="field-note" role="status"></p>
+              <div id="readme-box" hidden>
+                <span class="control-label">Ordem dos repositórios</span>
+                <div class="switch choice" role="group" id="sort" aria-label="Ordem dos repositórios">
+                  <button data-sort="created" aria-pressed="true">Criação</button
+                  ><button data-sort="updated" aria-pressed="false">Atualização</button>
+                </div>
+                <label for="md">Prévia em Markdown</label>
+                <textarea id="md" readonly rows="9" spellcheck="false"></textarea>
+                <div class="actions">
+                  <button class="btn" id="download-md"><i data-lucide="download"></i>Baixar README.md</button>
+                  <button class="secondary" data-copy="md"><i data-lucide="copy"></i>Copiar</button>
+                </div>
+              </div>
+              <div id="git-box" hidden>
+                <div class="switch choice" role="group" aria-label="Estado do projeto">
+                  <button data-git="new" aria-pressed="true">Projeto do ZIP</button
+                  ><button data-git="old" aria-pressed="false">Já uso Git</button>
+                </div>
+                <div class="terminal">
+                  <div class="terminal-top">
+                    <span><i data-lucide="terminal"></i>Terminal</span
+                    ><button data-copy="commands"><i data-lucide="copy"></i>Copiar</button>
+                  </div>
+                  <pre id="commands" tabindex="0"></pre>
+                </div>
+                <p id="git-explain"></p>
+                <div id="git-next"></div>
+                <div class="terminal">
+                  <div class="terminal-top">
+                    <span><i data-lucide="git-commit-horizontal"></i>Versão e envio</span
+                    ><button data-copy="publish-commands"><i data-lucide="copy"></i>Copiar</button>
+                  </div>
+                  <pre id="publish-commands" tabindex="0"></pre>
+                </div>
+                <p><a href="#identidade">Configuração do Git e histórico existente</a></p>
+              </div>
+              <div id="path-box" hidden>
+                <div class="address"><i data-lucide="globe"></i><span id="expected-url"></span></div>
+                <p id="url-note"></p>
+                <label for="asset">Caminho usado no HTML</label>
+                <input
+                  id="asset"
+                  type="text"
+                  value="./src/js/index.js"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  maxlength="200"
+                />
+                <div class="cases" role="group" aria-label="Testar caminhos no projeto">
+                  <button data-path="./src/js/index.js">Relativo</button>
+                  <button data-path="/src/js/index.js">Com /</button>
+                  <button data-path="src/js/Index.js">Com I maiúsculo</button>
+                </div>
+                <div id="asset-result" role="status">
+                  <div class="response-line"><strong id="resource-state"></strong></div>
+                  <code id="asset-url"></code>
+                  <p id="asset-why"></p>
+                </div>
+                <p class="legal">
+                  Simulação local com os arquivos do ZIP. Não consulta nem publica no GitHub.
+                </p>
+              </div>
+              <div role="status" id="copy-state"></div>
+            </section>
+          </div>
+        </div>
+        <section id="task" hidden>
+          <h2 tabindex="-1">Diagnóstico de publicação</h2>
+          <div id="exercise"></div>
+          <div id="passed" hidden><i data-lucide="circle-check"></i>Desafio resolvido</div>
+        </section>
+        <div class="step-actions">
+          <button id="prev"><i data-lucide="arrow-left"></i>Anterior</button>
+          <span id="counter" aria-live="polite">Etapa 1 de 5</span>
+          <button class="btn" id="next"><span>Próxima etapa</span><i data-lucide="arrow-right"></i></button>
+        </div>
+        <a class="theory-link" href="engenharia.html">
+          <span class="tile"><i data-lucide="graduation-cap"></i></span>
+          <div>
+            <strong>Fundamentos de engenharia web</strong
+            ><span>Quatro experimentos com gabarito sobre Git, redes, entrega contínua e qualidade.</span>
+          </div>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <div class="support" id="apoio" tabindex="-1">
+          <h2>Material da aula</h2>
+          <details id="arquivos" open>
+            <summary><i data-lucide="folder-down"></i>Arquivos originais da aula</summary>
+            <p>
+              O ZIP do DevQuest inclui o mesmo README disponível em separado. Guarde uma cópia do original. A
+              pasta extraída se chama <code>dq2.0-visualizador-perfil-github-main</code>. O nome no comando
+              <code>cd</code> deve coincidir com a pasta que você tem no computador.
+            </p>
+            <div class="files">
+              <a
+                class="file"
+                href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/0e868f50.zip"
+                ><i data-lucide="archive"></i>Projeto do curso · ZIP<i data-lucide="download"></i
+              ></a>
+              <a
+                class="file"
+                href="https://files.curseduca.com/7df80179-8a9f-4c82-bc55-8acd1166a599/048ee9d2.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="file-text"></i>README.md<i data-lucide="arrow-up-right"></i
+              ></a>
+              <a class="file" href="#readme"><i data-lucide="pen-line"></i>Gerar minha versão</a>
+            </div>
+          </details>
+          <details id="identidade">
+            <summary><i data-lucide="git-branch"></i>Primeiro acesso, autenticação e novo envio</summary>
+            <p>
+              Verifique sua identidade com <code>git config --get user.name</code> e
+              <code>git config --get user.email</code>. Para configurar só este projeto, execute os comandos
+              abaixo depois de <code>git init -b main</code> ou em um clone, antes do primeiro commit.
+              Substitua os exemplos. Se quiser manter seu e-mail privado, use o endereço
+              <code>noreply</code> de <strong>Settings → Emails</strong> no GitHub.
+            </p>
+            <pre data-prompt="Terminal · identidade local">
+git config user.name "Seu Nome"
+git config user.email "seu-endereco-noreply"</pre
+            >
+            <p>
+              A autoria do commit e o acesso à conta são independentes. Para HTTPS, autentique-se no navegador
+              com o
+              <a
+                href="https://docs.github.com/pt/get-started/git-basics/caching-your-github-credentials-in-git"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Git Credential Manager</a
+              >
+              ou instale o
+              <a href="https://cli.github.com/" target="_blank" rel="noopener noreferrer">GitHub CLI</a> e use
+              <code>gh auth login</code>. Escolha GitHub.com, HTTPS e a opção de autenticar o Git. Nunca cole
+              credenciais no código, na URL ou em uma conversa com IA.
+            </p>
+            <h3>Se o remoto já tem commits</h3>
+            <p>
+              Para um projeto novo em um repositório já inicializado com README, faça um clone em outra pasta
+              e copie apenas os arquivos do projeto, preservando o histórico e revisando diferenças. Se você
+              já tem commits locais e o envio for rejeitado, examine o histórico com
+              <code>git fetch origin</code> e <code>git log --oneline --graph --all</code>. Integre as
+              alterações em uma branch de trabalho e confira o resultado antes do envio. Evite sobrescrever o
+              histórico compartilhado.
+            </p>
+            <h3>Teste uma atualização pequena</h3>
+            <p>
+              Após o primeiro deploy, acrescente ao README uma decisão técnica comprovada. Confira se está em
+              <code>main</code> com <code>git branch --show-current</code>. Em um projeto individual com envio
+              direto permitido, revise o conteúdo em cada passo e acompanhe o novo commit na aba Actions.
+            </p>
+            <pre data-prompt="Terminal · atualização">
+git status
+git add README.md
+git diff --cached
+git commit -m "Documenta a ordem dos projetos"
+git push origin main</pre
+            >
+          </details>
+          <details id="ia">
+            <summary><i data-lucide="sparkles"></i>README profissional com IA</summary>
+            <p>
+              Forneça uma lista de arquivos, trechos públicos que você pode compartilhar, a URL confirmada e o
+              que você de fato testou. Oculte dados pessoais e segredos. Você pode usar os dois pedidos em
+              sequência.
+            </p>
+            <pre data-prompt="1 · Coleta de evidências">
+Atue como revisor de documentação. Para cada funcionalidade deste visualizador, localize uma evidência nos arquivos que forneci. Confira os parâmetros da API, o caminho do módulo inicial, o servidor local, os estados de erro e as dependências externas. Separe o que foi confirmado do que eu ainda preciso testar. Não invente resultados.</pre
+            >
+            <pre data-prompt="2 · Rascunho para o portfólio">
+Escreva um README.md em português do Brasil para alguém que vai avaliar meu projeto. Explique o problema, inclua a demonstração que confirmei, descreva as funcionalidades comprovadas e os passos para reproduzir uma busca a partir de um clone limpo. Justifique uma decisão técnica. Registre limitações e os créditos do curso. Deixe como pendentes as informações que faltam, sem criar métricas, licenças ou imagens.</pre
+            >
+            <p>
+              <strong>Revise a resposta.</strong> Abra um clone limpo e siga as instruções sem consultar suas
+              anotações. Verifique o link do site, a ordenação pelo parâmetro <code>sort</code> e a execução
+              por HTTP. Se outra pessoa não conseguir repetir o resultado, ajuste o texto.
+            </p>
+          </details>
+          <details id="automacao">
+            <summary><i data-lucide="workflow"></i>Avançado · Automatize a publicação</summary>
+            <p>
+              Depois de concluir o exercício pela branch, experimente a alternativa com GitHub Actions em um
+              repositório de estudo. O modelo do DevTrilha considera a estrutura do ZIP original. Confira os
+              caminhos e acrescente à lista qualquer imagem, fonte ou módulo local que você tenha adicionado.
+            </p>
+            <a class="file" href="materiais/pages.yml" download="pages.yml"
+              ><i data-lucide="download"></i>Baixar modelo pages.yml</a
+            >
+            <ol>
+              <li>
+                Salve o arquivo como <code>.github/workflows/pages.yml</code>. Em
+                <strong>Settings → Pages → Source</strong>, selecione <strong>GitHub Actions</strong>.
+              </li>
+              <li>
+                Revise o YAML. O trabalho <code>preparar</code> confere os oito arquivos necessários, analisa
+                a sintaxe dos módulos sem executá-los e monta a pasta de publicação. O trabalho
+                <code>publicar</code> depende do primeiro e recebe permissão para implantar.
+              </li>
+              <li>
+                Adicione o arquivo com <code>git add .github/workflows/pages.yml</code>, revise, registre o
+                commit e envie para <code>main</code>. Abra
+                <strong>Actions → Testar e publicar o visualizador</strong>. Compare o registro da execução
+                com o que você esperava.
+              </li>
+              <li>
+                Em uma cópia de estudo, troque o nome de um módulo sem ajustar a lista. Observe qual etapa
+                falha e confirme que o site anterior continua no ar. Corrija o nome e acompanhe o novo envio.
+              </li>
+            </ol>
+            <p>
+              A validação de sintaxe não verifica os imports nem a busca no navegador. Complete o
+              <a href="engenharia.html#entrega">experimento de entrega contínua</a> para definir os testes que
+              faltam.
+            </p>
+          </details>
+          <details id="revisao">
+            <summary><i data-lucide="scan-search"></i>O que revisar no ZIP antes de publicar</summary>
+            <ul>
+              <li>
+                <strong>Precisão dos dados.</strong> Em <code>profileView.js</code>, o campo
+                <code>watchers_count</code> repete as estrelas. Para mostrar observadores, siga a
+                <a href="intermediario.html">Aula 06</a> e obtenha <code>subscribers_count</code> nos detalhes
+                ou omita essa métrica.
+              </li>
+              <li>
+                <strong>Mensagens de erro.</strong> O tratamento atual pode informar “usuário não encontrado”
+                em falhas de rede. Separe o erro 404 do perfil, a cota e a indisponibilidade de rede como na
+                <a href="avancado.html">Aula 07</a>.
+              </li>
+              <li>
+                <strong>Dados externos.</strong> Monte os elementos com <code>createElement</code> e preencha
+                textos com <code>textContent</code> em vez de interpolar biografias em <code>innerHTML</code>.
+                Confira o protocolo e o domínio dos links. Veja
+                <a href="exemplo-repos/profileView.js" target="_blank" rel="noopener noreferrer"
+                  >um exemplo na trilha</a
+                >.
+              </li>
+              <li>
+                <strong>Acessibilidade.</strong> Associe um <code>label</code> ao campo de busca. Anuncie o
+                carregamento e os erros com uma região de status. Teste sem mouse.
+              </li>
+              <li>
+                <strong>Desempenho.</strong> No painel Rede, observe os custos das fontes externas e da folha
+                de ícones. Em uma cópia, substitua o único ícone por um SVG local com licença compatível. Meça
+                a diferença de solicitações e bytes transferidos com o cache desativado.
+              </li>
+            </ul>
+          </details>
+          <details id="entrega">
+            <summary>
+              <i data-lucide="clipboard-check"></i>Atividade avaliada · Publicação para portfólio
+            </summary>
+            <p>
+              Entregue o link do repositório, a URL pública e um relato curto com evidências. Para cada
+              critério, atribua dois pontos se conseguiu reproduzir e documentar o resultado, um se a
+              demonstração ficou parcial e zero se faltar evidência.
+            </p>
+            <div class="rubric">
+              <label
+                ><input id="pages-reproduce" type="checkbox" />Outra pessoa executou o projeto a partir do
+                README em um clone limpo.</label
+              >
+              <label
+                ><input id="pages-version" type="checkbox" />Identifiquei o commit publicado e a execução
+                correspondente em Actions.</label
+              >
+              <label
+                ><input id="pages-network" type="checkbox" />Conferi o site em janela privada, os módulos, os
+                estilos e uma busca real na aba Rede.</label
+              >
+              <label
+                ><input id="pages-test" type="checkbox" />Testei teclado, celular e falha de rede. Registrei
+                um problema e a correção.</label
+              >
+              <label
+                ><input id="pages-recovery" type="checkbox" />Comparei uma medida antes e depois da
+                otimização. Expliquei como reverter a mudança.</label
+              >
+            </div>
+            <p>
+              Faça uma apresentação de dois minutos. Mostre a busca, explique como um commit vira uma página e
+              justifique uma decisão com os dados medidos. As marcações acima ficam neste navegador.
+            </p>
+            <div class="actions">
+              <a class="file" href="relatorio-publicacao.md" download
+                ><i data-lucide="download"></i>Modelo de relatório</a
+              ><a class="file" href="engenharia.html">Ver experimentos<i data-lucide="arrow-right"></i></a>
+            </div>
+          </details>
+          <details id="fontes">
+            <summary><i data-lucide="library"></i>Documentação, livros e vídeos</summary>
+            <div class="resources">
+              <a class="resource" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Pages · Site oficial</strong
+                  ><span>Compare os endereços de um site pessoal e de um site de projeto. Em inglês.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Docs · Publicação por branch</strong
+                  ><span
+                    >Localize a opção de publicar pela branch e confira quando selecionar a raiz ou a pasta
+                    /docs.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Docs · README do repositório</strong
+                  ><span
+                    >Revise as informações essenciais e aprenda a usar caminhos relativos para imagens e
+                    links.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Como a web funciona</strong
+                  ><span
+                    >Siga o percurso do endereço digitado até a tela. Identifique o papel do DNS, do HTTP e do
+                    navegador.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://docs.github.com/pt/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Docs · Diagnóstico de erros 404</strong
+                  ><span
+                    >Confira a posição e o nome do index.html. Depois, investigue o cache e o domínio.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://docs.github.com/pt/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub Docs · Fluxos com GitHub Actions</strong
+                  ><span
+                    >Acompanhe a preparação dos arquivos, o envio do artefato e a publicação no Pages.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://git-scm.com/book/pt-br/v2/Fundamentos-do-Git-Trabalhando-com-Reposit%C3%B3rios-Remotos"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>Pro Git · Scott Chacon e Ben Straub</strong
+                  ><span
+                    >Na seção 2.5, identifique o destino de git push e compare git fetch com git pull.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://engsoftmoderna.info/cap10.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>Engenharia de Software Moderna · Marco Tulio Valente</strong
+                  ><span
+                    >Nas seções 10.2 a 10.4, relacione controle de versões, integração contínua e implantação
+                    contínua.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://www.youtube.com/watch?v=2Y0HXnYpn9E"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Curso em Vídeo · Hospedagem grátis no GitHub Pages</strong
+                  ><span
+                    >Acompanhe a publicação com Gustavo Guanabara. Confira os nomes atuais dos menus no guia
+                    oficial.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://www.youtube.com/watch?v=odqn_6S-p6k"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Marco Tulio Valente · DevOps</strong
+                  ><span
+                    >Assista à aula do capítulo 10 e identifique quais etapas da publicação você pode
+                    automatizar.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://www.youtube.com/@cursoemvideo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Canal Curso em Vídeo</strong
+                  ><span>Use a série de Git e GitHub para revisar commits, branches e colaboração.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a
+                class="resource"
+                href="https://www.youtube.com/@mtvalente"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Canal Marco Tulio Valente</strong
+                  ><span
+                    >Aprofunde os estudos de engenharia de software com as aulas sobre testes, arquitetura e
+                    DevOps.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </details>
+          <details id="notas">
+            <summary>
+              <i data-lucide="notebook-pen" aria-hidden="true"></i>Minhas anotações e avaliação
+            </summary>
+            <p>Suas anotações e sua avaliação ficam apenas neste navegador.</p>
+            <label for="note">Comentários sobre a aula</label
+            ><textarea id="note" rows="4" placeholder="O que aprendi? Que dúvida quero rever?"></textarea>
+            <div class="flex">
+              <div class="stars" role="group" aria-label="Avaliar aula">
+                <button class="star" type="button" data-star="1" aria-label="1 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="2" aria-label="2 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="3" aria-label="3 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="4" aria-label="4 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="5" aria-label="5 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="saved" role="status"></span>
+            </div>
+          </details>
+        </div>
+        <footer class="lesson-nav">
+          <a class="back" href="avancado.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Erros e limites</a
+          >
+          <div class="actions">
+            <a id="skip" href="lab.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="lab.html">
+              Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+    <script type="module" src="pages.js"></script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 [Abrir a trilha](https://kalebreus.github.io/Dev-Trilha/) · [Busca de perfis](https://kalebreus.github.io/Dev-Trilha/busca.html) · [Laboratório](https://kalebreus.github.io/Dev-Trilha/lab.html) · [Referências](https://kalebreus.github.io/Dev-Trilha/referencias.html)
 
-Aprenda a usar JavaScript para consultar uma API pública, exibir um perfil e listar repositórios. As sete aulas podem ser abertas em qualquer ordem. Marque suas favoritas ou retome a última etapa pela página inicial.
+Aprenda a usar JavaScript para consultar uma API pública, exibir um perfil, listar repositórios e publicar o projeto. As oito aulas podem ser abertas em qualquer ordem. Marque suas favoritas ou retome a última etapa pela página inicial.
 
 ## Aula 03 · Busca de perfis
 
@@ -28,6 +28,12 @@ zip -X ../repositorios.zip index.html index.js profileView.js githubApi.js style
 ```
 
 A [Aula 06](https://kalebreus.github.io/Dev-Trilha/intermediario.html) dá continuidade a esse projeto. Compare as ordenações por atualização e criação e use `subscribers_count` para exibir o total de observadores.
+
+## Aula 08 · Subindo o projeto para o GitHub Pages
+
+[Abra a aula](https://kalebreus.github.io/Dev-Trilha/pages.html) para testar a raiz do site, [gerar um README](https://kalebreus.github.io/Dev-Trilha/pages.html#readme), preparar o primeiro envio, testar URLs relativas e resolver [cinco casos de diagnóstico](https://kalebreus.github.io/Dev-Trilha/pages.html#desafio). As simulações funcionam localmente no navegador. Login, nome do repositório e ordenação ficam no armazenamento local. Os materiais originais permanecem no servidor do curso.
+
+Os [experimentos de engenharia web](https://kalebreus.github.io/Dev-Trilha/engenharia.html) cobrem Git, redes, integração e implantação contínuas, acessibilidade e desempenho. Use o [modelo de relatório](relatorio-publicacao.md) para registrar os resultados. O arquivo [materiais/pages.yml](materiais/pages.yml) é um exemplo opcional para o ZIP do visualizador. Adapte a lista de arquivos antes de usá-lo em outro projeto.
 
 ## Execução local
 

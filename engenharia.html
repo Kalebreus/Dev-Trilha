@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Experimentos com Git, redes, entrega contínua e qualidade da sua publicação no GitHub Pages."
+    />
+    <title>Fundamentos de engenharia web | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body data-page="engenharia">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"><span class="number">05</span>Repositórios</a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
+        <a aria-current="location" data-route="pages" href="pages.html"
+          ><span class="number">08</span>GitHub Pages<span class="dot" title="Nova aula"></span
+        ></a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="8" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Engenharia web</span>
+        </div>
+        <div class="tools">
+          <button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow"><a href="pages.html">Aula 08</a> <span>·</span> Aprofundamento</div>
+          <h1>Fundamentos de engenharia web</h1>
+          <p>
+            Da versão local à página publicada, investigue quatro decisões do visualizador. Antes de abrir
+            cada gabarito, registre uma previsão, faça o teste e explique a diferença entre o resultado e a
+            sua hipótese.
+          </p>
+        </div>
+        <div class="cards chapters">
+          <a class="card" href="#git"
+            ><strong><i data-lucide="git-branch"></i>01 · Versionamento</strong>
+            <p>Qual versão entrará no próximo commit?</p></a
+          >
+          <a class="card" href="#rede"
+            ><strong><i data-lucide="globe"></i>02 · Redes e HTTP</strong>
+            <p>Por que a página abre, mas um módulo falha?</p></a
+          >
+          <a class="card" href="#entrega"
+            ><strong><i data-lucide="workflow"></i>03 · Entrega contínua</strong>
+            <p>Que falha deve impedir uma publicação?</p></a
+          >
+          <a class="card" href="#qualidade"
+            ><strong><i data-lucide="gauge"></i>04 · Qualidade</strong>
+            <p>Como medir o efeito de uma mudança?</p></a
+          >
+        </div>
+        <div class="actions actions-guide">
+          <a class="file" href="pages.html#arquivos"><i data-lucide="folder-open"></i>Materiais da aula</a
+          ><a class="file" href="relatorio-publicacao.md" download
+            ><i data-lucide="download"></i>Modelo de relatório</a
+          >
+        </div>
+        <section id="git">
+          <div class="eyebrow">Experimento 01</div>
+          <h2>O que o Git guarda quando você faz um commit?</h2>
+          <p>
+            Duas pessoas clonaram o visualizador. Uma ajustou o título da página. A outra melhorou o texto da
+            busca. Ambas podem trabalhar sem conexão porque o Git é <strong>distribuído</strong>. Um clone
+            completo contém o histórico e permite registrar versões localmente.
+          </p>
+          <p>
+            A pasta de trabalho contém as edições atuais. O índice, também chamado de <em>staging area</em>,
+            guarda a versão preparada para o próximo commit. Cada commit aponta para um
+            <strong>snapshot</strong> dos arquivos rastreados e registra metadados e referências aos commits
+            anteriores. O Git reutiliza objetos de conteúdo idêntico. As relações entre os commits formam um
+            grafo dirigido sem ciclos.
+          </p>
+          <p>
+            Uma <em>branch</em> é uma referência móvel a um commit. Em uma sessão comum,
+            <code>HEAD</code> aponta para a branch atual. <code>origin</code> é um nome local para o
+            repositório remoto. <code>origin/main</code> registra a posição conhecida da branch principal
+            nesse remoto. Com <code>git fetch origin</code>, você atualiza essa informação e pode examinar as
+            novidades antes de integrá-las.
+          </p>
+          <h3>Experimento · Duas versões do mesmo arquivo</h3>
+          <ol>
+            <li>
+              Em um clone de estudo com <code>git status</code> limpo, crie uma branch com
+              <code>git switch -c teste-titulo</code>.
+            </li>
+            <li>
+              Edite o título de <code>index.html</code>, salve e execute <code>git add index.html</code>.
+              Depois edite o texto de ajuda da busca no mesmo arquivo e salve.
+            </li>
+            <li>
+              Preveja o conteúdo de um commit simples nesse momento. Compare as saídas abaixo antes de
+              concluir.
+            </li>
+          </ol>
+          <pre>
+git diff -- index.html
+git diff --cached -- index.html
+git log --graph --oneline --decorate --all -8</pre
+          >
+          <details>
+            <summary>Gabarito e decisão de revisão</summary>
+            <p>
+              O primeiro comando mostra a mudança do texto em relação ao índice. O segundo mostra a mudança do
+              título em relação a <code>HEAD</code>. Só o título entraria no commit. Para incluir ambos,
+              prepare o arquivo novamente. O último comando mostra as relações entre as versões já
+              registradas.
+            </p>
+            <p>
+              Em equipe, abra um <em>pull request</em> para revisar a alteração. Se duas branches modificarem
+              a mesma linha de formas incompatíveis, a integração pode parar por conflito. Combine a versão
+              desejada, remova os marcadores de conflito, teste e registre a resolução. Mesmo uma integração
+              automática pode combinar comportamentos incompatíveis.
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://docs.github.com/pt/get-started/using-git/about-git"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Fundamentos do Git</a
+            >
+            ·
+            <a
+              href="https://docs.github.com/pt/get-started/using-git/getting-changes-from-a-remote-repository"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Atualizações do remoto</a
+            >
+            ·
+            <a
+              href="https://docs.github.com/pt/pull-requests/reference/merge-conflicts"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Conflitos de integração</a
+            >
+          </p>
+        </section>
+        <section id="rede">
+          <div class="eyebrow">Experimento 02</div>
+          <h2>Como o navegador encontra os arquivos?</h2>
+          <p>
+            Imagine o site em <code>https://ana.github.io/perfil/</code>. Em um primeiro acesso, o DNS ajuda a
+            localizar o endereço IP do servidor. O TLS autentica o servidor pelo certificado e protege os
+            dados em trânsito. Pelo HTTP, o navegador solicita <code>GET /perfil/</code>, recebe o HTML e
+            descobre os demais recursos. Cada arquivo pode ter um resultado diferente.
+          </p>
+          <p>
+            O HTML do projeto aponta para <code>src/js/index.js</code>. Já o módulo importa
+            <code>./githubApi.js</code> a partir da sua própria URL. Sirva o projeto por HTTP local para
+            testar os módulos. Com <code>file://</code>, as restrições de origem podem impedir a leitura dos
+            arquivos.
+          </p>
+          <p>
+            A origem combina protocolo, nome do host e porta. A busca em <code>api.github.com</code> cruza
+            origens. Pelo mecanismo <strong>CORS</strong>, o navegador verifica nos cabeçalhos da resposta se
+            o JavaScript pode ler os dados. Um bloqueio de leitura e uma resposta HTTP 404 legível pela
+            aplicação exigem diagnósticos diferentes.
+          </p>
+          <h3>Experimento · Preveja a URL</h3>
+          <p>
+            Qual caminho perderia o nome do repositório? Antes de executar estas expressões no Console,
+            escreva os dois resultados esperados.
+          </p>
+          <pre>
+new URL("src/js/index.js", "https://ana.github.io/perfil/").pathname
+new URL("/src/js/index.js", "https://ana.github.io/perfil/").pathname</pre
+          >
+          <details>
+            <summary>Gabarito e inspeção da rede</summary>
+            <p>
+              O primeiro resultado é <code>/perfil/src/js/index.js</code>. O segundo é
+              <code>/src/js/index.js</code>, pois a barra inicial leva à raiz do host. Na aba Rede, confira a
+              URL completa, o status e o tipo do conteúdo. Se a resposta contiver HTML no lugar de JavaScript,
+              o módulo pode falhar mesmo com status 200.
+            </p>
+            <p>
+              Recarregue com o cache ativo. Uma cópia ainda válida pode ser reutilizada localmente. Se o
+              navegador enviar um identificador de versão em <code>If-None-Match</code> e o servidor confirmar
+              que a representação continua válida, o status 304 permite reaproveitar o corpo em cache.
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Módulos JavaScript</a
+            >
+            ·
+            <a
+              href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CORS"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CORS</a
+            >
+            ·
+            <a
+              href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Caching"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Cache HTTP</a
+            >
+          </p>
+        </section>
+        <section id="entrega">
+          <div class="eyebrow">Experimento 03</div>
+          <h2>O que separa um commit de uma versão publicada?</h2>
+          <p>
+            A <strong>integração contínua</strong> (CI) verifica mudanças com testes frequentes. A
+            <strong>entrega contínua</strong> mantém uma versão pronta para publicação. Na implantação
+            contínua, a versão aprovada nas verificações segue automaticamente para produção.
+          </p>
+          <p>
+            Com HTML, CSS e módulos prontos, o Pages pode publicar a raiz ou a pasta <code>/docs</code> de uma
+            branch. O GitHub executa a implantação pelo Actions mesmo nessa modalidade. Um fluxo personalizado
+            pelo <strong>GitHub Actions</strong> permite testar o resultado de uma compilação e selecionar
+            exatamente o conteúdo a publicar.
+          </p>
+          <p>
+            O conjunto de arquivos preparado para implantação é o <strong>artefato</strong>. Já o ambiente
+            <code>github-pages</code> identifica o destino e pode exigir aprovação. Registre o identificador
+            do commit e a execução correspondente para rastrear cada entrega. Restrinja as permissões de
+            publicação à etapa que precisa delas. Um segredo inserido no JavaScript entregue ao navegador fica
+            exposto, mesmo quando veio de um segredo do Actions.
+          </p>
+          <p>
+            Examine o
+            <a
+              href="https://github.com/Kalebreus/Dev-Trilha/blob/main/.github/workflows/pages.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              >fluxo do DevTrilha</a
+            >. O evento <code>push</code> em <code>main</code> inicia a publicação. O fluxo obtém os arquivos,
+            configura o Pages, prepara o artefato e o publica. Localize a linha que você usaria para inserir
+            testes antes de enviar o artefato. A publicação automática por si só não garante que houve testes.
+          </p>
+          <h3>Experimento · O que deve impedir a publicação?</h3>
+          <p>
+            Uma versão de teste contém <code>index.html</code> e <code>src/js/index.js</code>, mas perdeu
+            <code>src/js/profileView.js</code>. O teste da página inicial recebeu 200. A busca funcionará?
+            Defina um teste melhor e proponha uma recuperação caso essa versão já esteja no ar.
+          </p>
+          <details>
+            <summary>Gabarito e plano de recuperação</summary>
+            <p>
+              A importação falha antes do registro dos eventos de busca. Sirva o artefato sob o caminho do
+              projeto, simule respostas conhecidas para perfil e repositórios e teste o resultado visível ao
+              pressionar Enter. Exija esse teste antes da publicação.
+            </p>
+            <p>
+              Para desfazer um commit simples defeituoso em histórico compartilhado, use
+              <code>git revert</code> com o identificador conferido. Revise e teste o novo commit de reversão,
+              publique pelo fluxo habitual e repita o teste no endereço público. Para um
+              <em>pull request</em> integrado, consulte o procedimento específico de reversão.
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Fontes de publicação</a
+            >
+            ·
+            <a
+              href="https://docs.github.com/pt/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Fluxos personalizados</a
+            >
+            ·
+            <a
+              href="https://docs.github.com/pt/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Reversão de uma integração</a
+            >
+          </p>
+        </section>
+        <section id="qualidade">
+          <div class="eyebrow">Experimento 04</div>
+          <h2>Como demonstrar que a publicação melhorou?</h2>
+          <p>
+            Comece com uma hipótese mensurável. O espaço de 120 × 120 px reservado por
+            <code>.profile-avatar</code> no projeto pode reduzir deslocamentos visuais quando a foto chega. Em
+            uma cópia de teste, retire apenas a altura fixa e compare com a versão original. Use o mesmo
+            perfil, dispositivo, tamanho de janela, condição de rede e estado de cache nas duas versões.
+          </p>
+          <h3>Experimento · Compare as versões</h3>
+          <ol>
+            <li>
+              Teste a função de consulta com respostas simuladas de sucesso e erro. Depois, verifique a
+              integração entre dados e cartões. Por fim, faça uma busca completa no site publicado.
+            </li>
+            <li>
+              Navegue com Tab e Enter. Confira foco visível, rótulo associado ao campo e anúncio de
+              carregamento e erros com leitor de tela. No projeto da aula, acrescente um
+              <code>label</code> associado a <code>input-search</code> para manter a identificação após a
+              digitação.
+            </li>
+            <li>
+              Execute o Lighthouse três vezes por versão e compare as medianas. Grave também a busca no painel
+              Desempenho. A medição de carregamento inicial pode terminar antes da interação. Confira se o
+              navegador registrou deslocamentos quando a imagem chegou.
+            </li>
+          </ol>
+          <p>
+            Os <strong>Core Web Vitals</strong> avaliam o carregamento do maior elemento de conteúdo visível
+            (<strong>LCP</strong>), a resposta visual às interações (<strong>INP</strong>) e a instabilidade
+            visual acumulada (<strong>CLS</strong>). As faixas boas são até 2,5 s, 200 ms e 0,1,
+            respectivamente. Avalie o percentil 75 de cada métrica em visitas reais, separando celular e
+            computador.
+          </p>
+          <details>
+            <summary>Uma nota alta no Lighthouse comprova a qualidade?</summary>
+            <p>
+              A auditoria de laboratório ajuda a comparar versões em condições controladas. Ela não mede o INP
+              de toda a população nem comprova conformidade com as WCAG. Se a imagem carregar em até 500 ms
+              após a ação do usuário, o deslocamento associado pode ser excluído do CLS. Sem dados reais
+              suficientes, registre essa limitação. Entregue os valores antes e depois, evidências dos testes
+              manuais e uma justificativa para manter ou descartar a mudança.
+            </p>
+          </details>
+          <p>
+            <a href="https://web.dev/articles/vitals?hl=pt-br" target="_blank" rel="noopener noreferrer"
+              >Web Vitals</a
+            >
+            ·
+            <a
+              href="https://developer.chrome.com/docs/lighthouse/overview?hl=pt-br"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Guia do Lighthouse</a
+            >
+            ·
+            <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" lang="en"
+              >WCAG 2.2</a
+            >
+          </p>
+        </section>
+        <footer class="lesson-nav">
+          <a class="back" href="pages.html"><i data-lucide="arrow-left"></i>Voltar à aula</a>
+          <a class="btn" href="pages.html#entrega">Avaliar minha entrega<i data-lucide="arrow-right"></i></a>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

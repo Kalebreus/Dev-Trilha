@@ -1,0 +1,513 @@
+.steps [data-step],
+[data-page='engenharia'] section {
+  scroll-margin-top: 22px;
+}
+.workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: clamp(22px, 2.65vw, 45px);
+}
+.route {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  counter-reset: passo;
+}
+.route li {
+  position: relative;
+  padding-left: 34px;
+  line-height: 1.65;
+  font-size: 15px;
+  margin: 15px 0;
+}
+.route li::before {
+  counter-increment: passo;
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 0;
+  top: 1px;
+  color: var(--purple);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--purple) 11%, transparent);
+  width: 23px;
+  height: 23px;
+  font: 600 13px var(--mono);
+}
+.lesson-content a,
+.support li a,
+#identidade a,
+.stage-box a,
+.chapters + .actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.right-panel {
+  min-width: 0;
+}
+.stage-box {
+  margin: 0;
+  padding: clamp(16px, 1.65vw, 26px);
+  min-width: 0;
+  container-type: inline-size;
+}
+.simulation {
+  font-size: 10px;
+  color: var(--purple);
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--purple) 32%, transparent);
+  border-radius: 20px;
+}
+.choice {
+  width: 100%;
+  gap: 4px;
+  margin: 18px 0 14px;
+  background: var(--field);
+  border-radius: 11px;
+}
+.choice button {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 7px 5px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.choice button:hover {
+  color: var(--green);
+}
+.file-tree,
+.address,
+.terminal {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.file-tree {
+  padding: 14px 16px;
+  font: 14px/1.55 var(--mono);
+}
+.file-tree div:not(.entries),
+.terminal-top,
+.terminal-top span,
+.response-line,
+.address,
+.theory-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.file-tree div:not(.entries) {
+  min-height: 35px;
+}
+.file-tree svg {
+  width: 17px;
+  color: var(--muted);
+}
+.file-tree .root-label svg,
+.file-tree #nested svg,
+.file-tree [data-lucide='folder'] {
+  color: var(--purple);
+}
+.root-label {
+  font-weight: 650;
+}
+.root-label small,
+.entries small,
+.entry span {
+  margin-left: auto;
+  font:
+    500 12px Inter,
+    system-ui,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted2);
+}
+.root-label small {
+  color: var(--purple);
+}
+.entries,
+#nested {
+  margin-left: 8px;
+  border-left: 1px solid var(--line);
+  padding-left: 17px;
+  position: relative;
+}
+.entries > div {
+  position: relative;
+}
+.entries > div:before,
+#nested:before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  width: 11px;
+  height: 1px;
+  background: var(--line);
+}
+#nested:before {
+  left: 0;
+}
+#nested:not([hidden]) + .entries {
+  margin-left: 34px;
+}
+.entries .sub {
+  margin-left: 26px;
+}
+.entries .sub:before {
+  height: 100%;
+  bottom: 50%;
+  background: none;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 0 4px;
+}
+.entries .entry,
+.entry svg,
+.entry span,
+.entries .sub:last-child svg {
+  color: var(--green);
+}
+.entries .sub:nth-child(4) svg {
+  color: var(--orange);
+}
+.problem .entry,
+.problem .entry svg,
+.problem .entry span {
+  color: var(--orange);
+}
+.response-line {
+  justify-content: space-between;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.response-line code {
+  color: var(--text);
+  font-size: 13px;
+}
+.response-line b,
+.response-line strong {
+  font: 600 13px var(--mono);
+  color: var(--green);
+}
+.response-line b {
+  background: var(--tint);
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.problem .response-line :is(b, strong) {
+  color: var(--orange);
+}
+.problem .response-line b {
+  background: color-mix(in srgb, var(--orange) 11%, transparent);
+}
+.stage-box p,
+#git-next {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.stage-box #root-note {
+  margin-top: 10px;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.4fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.stage-box label,
+.control-label {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--muted);
+  display: block;
+  cursor: default;
+}
+.stage-box input,
+.stage-box textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 5px;
+  color: var(--text);
+}
+.stage-box input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+#field-note,
+.stage-box .legal {
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--muted2);
+}
+#readme-box,
+#path-box {
+  margin-top: 19px;
+}
+#sort {
+  margin: 5px 0 16px;
+}
+#md,
+.terminal pre {
+  font: 13px/1.65 var(--mono);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+#md {
+  margin-bottom: 16px;
+  min-height: 140px;
+}
+#copy-state {
+  color: var(--green);
+  font-size: 13px;
+}
+#copy-state:not(:empty) {
+  margin-top: 12px;
+}
+.stage-box .actions button {
+  font-size: 13px;
+  padding: 8px 13px;
+}
+.terminal {
+  margin-top: 12px;
+  overflow: hidden;
+}
+.terminal-top {
+  background: var(--elevated);
+  justify-content: space-between;
+  padding: 0 6px 0 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.terminal-top svg {
+  width: 16px;
+}
+.terminal button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 36px;
+  padding: 6px;
+}
+.terminal button:hover {
+  color: var(--green);
+}
+.terminal pre {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 0;
+  color: var(--text);
+  background: var(--field);
+}
+.terminal pre:focus-visible {
+  outline-offset: -3px;
+}
+#git-next {
+  font-weight: 570;
+  color: var(--text);
+}
+#git-box a {
+  font-size: 13px;
+}
+.address {
+  padding: 12px;
+  line-height: 1.6;
+  color: var(--green);
+  font: 13px/1.55 var(--mono);
+}
+.address svg {
+  width: 17px;
+}
+#path-box .cases {
+  margin-top: 10px;
+}
+#asset-result {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+#asset-url {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+#asset-why {
+  margin-top: 9px;
+}
+.theory-link {
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 15px;
+}
+.theory-link:hover {
+  border-color: var(--purple);
+}
+.theory-link > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.theory-link div span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.theory-link .tile {
+  color: var(--purple);
+}
+.support h3 {
+  margin: 18px 0 10px;
+}
+.support .editor pre {
+  font: 14px/1.65 var(--mono);
+}
+#ia .editor pre {
+  font:
+    14px/1.65 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.support ul {
+  padding-left: 22px;
+}
+.support li,
+.rubric label {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.support strong,
+.support li::marker {
+  color: var(--text);
+}
+.support .file,
+.actions-guide .file {
+  font-size: 14px;
+  border-radius: 10px;
+}
+.rubric {
+  margin-bottom: 22px;
+}
+.rubric label {
+  display: flex;
+  gap: 11px;
+  color: var(--muted);
+}
+.rubric input[type='checkbox'] {
+  flex: none;
+  margin: 4px 0 0;
+}
+.rubric label:has(:checked) {
+  color: var(--green);
+}
+[data-page='engenharia'] .eyebrow a:hover {
+  text-decoration: underline;
+}
+[data-page='engenharia'] section {
+  margin: 24px auto;
+  padding: clamp(18px, 2.3vw, 34px);
+}
+[data-page='engenharia'] section h2 {
+  margin: 10px 0 18px;
+  font-size: clamp(22px, 2.4vw, 27px);
+}
+[data-page='engenharia'] section h3 {
+  margin: 25px 0 12px;
+}
+[data-page='engenharia'] section :is(p, li) {
+  max-width: 85ch;
+  line-height: 1.75;
+}
+[data-page='engenharia'] section li {
+  margin-bottom: 9px;
+}
+[data-page='engenharia'] section > p:last-of-type {
+  font-size: 14px;
+  margin-top: 18px;
+}
+[data-page='engenharia'] section strong {
+  color: var(--text);
+}
+[data-page='engenharia'] section ol {
+  padding-left: 23px;
+}
+[data-page='engenharia'] section li::marker {
+  font-weight: 600;
+  color: var(--green);
+}
+[data-page='engenharia'] section details[open] {
+  padding-bottom: 22px;
+}
+.actions-guide {
+  margin-top: 18px;
+}
+@container (max-width:365px) {
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+  .stage-box .actions button {
+    flex: 1 0 auto;
+  }
+  .choice button {
+    font-size: 12px;
+  }
+  .file-tree {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .entries small {
+    display: none;
+  }
+}
+@container (max-width:275px) {
+  .simulation,
+  .entry span,
+  .root-label small {
+    display: none;
+  }
+  .entries {
+    padding-left: 12px;
+  }
+  .entries > div:before {
+    left: -12px;
+    width: 8px;
+  }
+}
+@media (max-width: 1020px) and (min-width: 941px), (max-width: 795px) {
+  .right-panel {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 580px) {
+  .stage-box input,
+  .stage-box textarea {
+    font-size: 16px;
+  }
+  .theory-link {
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .theory-link .tile {
+    display: none;
+  }
+  .steps button {
+    font-size: 11px;
+  }
+  .theory-link strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .stage-box .choice button {
+    min-height: 36px;
+  }
+  .support .files .file {
+    font-size: 13px;
+  }
+}

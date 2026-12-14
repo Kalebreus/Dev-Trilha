@@ -37,6 +37,7 @@ const storage = (() => {
     repositorios: 'repositorios',
     intermediario: '3',
     avancado: '4',
+    pages: 'pages',
   }
   const lessons = Object.keys(keys)
   const done = (name) => get(keys[name]) === '1'
@@ -158,13 +159,13 @@ const storage = (() => {
       else number.removeAttribute('aria-label')
     }
     const count = lessons.filter(done).length
-    $('progress').value = count
+    $('#sidebar progress').value = count
     $('#percent').textContent = Math.round((count / lessons.length) * 100) + '%'
     $('#count').textContent = count + ' de ' + lessons.length + ' aulas concluídas'
     if (keys[page]) {
       $('#skip').textContent = done(page) ? 'Marcar como pendente' : 'Avançar sem concluir'
       $('#done').innerHTML = (done(page) ? 'Próxima aula' : 'Concluir e avançar') + svg('arrow-right')
-      if (done(page) && page === 'avancado') $('#done').innerHTML = 'Ir ao laboratório' + svg('arrow-right')
+      if (done(page) && page === 'pages') $('#done').innerHTML = 'Ir ao laboratório' + svg('arrow-right')
     }
     if (page === 'index') {
       const last = get('last')
