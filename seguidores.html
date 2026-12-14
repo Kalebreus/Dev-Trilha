@@ -38,9 +38,11 @@
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
         ><a aria-current="page" data-route="seguidores" href="seguidores.html"
-          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
-        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
+          ><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"
+          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -54,7 +56,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -95,7 +97,7 @@
       <article id="conteudo">
         <div class="intro">
           <div class="eyebrow">
-            Aula 04 de 06 <span>·</span> Intermediário<span>·</span>
+            Aula 04 de 07 <span>·</span> Intermediário<span>·</span>
             <i data-lucide="clock-3" aria-hidden="true"></i> 20 min
           </div>
           <h1>Seguidores, seguindo e refatoração</h1>
@@ -556,8 +558,8 @@ renderProfile({
             ><i data-lucide="arrow-left" aria-hidden="true"></i>Busca de perfis</a
           >
           <div class="actions">
-            <a id="skip" href="intermediario.html">Avançar sem concluir</a
-            ><button class="btn" id="done" data-next="intermediario.html">
+            <a id="skip" href="repositorios.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="repositorios.html">
               Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
             </button>
           </div>

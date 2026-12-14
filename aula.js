@@ -69,7 +69,7 @@ export function iniciarAula({ montarDesafio, onStep }) {
   restore()
 
   // Realce dos exemplos fixos da aula. O texto copiado é sempre o código puro.
-  for (const pre of all('pre[data-file],.lesson-content pre')) {
+  for (const pre of all('pre[data-file],pre[data-prompt],.lesson-content pre')) {
     prepararCodigo(pre)
   }
   lucide.createIcons()
@@ -116,11 +116,13 @@ export function prepararCodigo(pre) {
   }
   const file = pre.dataset.file || 'index.js'
   const label = node('span')
-  label.append(node('b', file.endsWith('.css') ? '#' : 'JS'), file)
+  if (pre.dataset.prompt) label.append(pre.dataset.prompt)
+  else label.append(node('b', file.endsWith('.css') ? '#' : file.endsWith('.html') ? '<>' : 'JS'), file)
   bar.append(label)
   bar.append(copy)
   pre.before(wrap)
   wrap.append(bar, pre)
+  if (pre.dataset.prompt) return
   pre.replaceChildren()
   for (const word of source.split(
     /("[^"]*"|'[^'\n]*'|\b(?:const|function|async|await|throw|if|return|import|export|from|try|catch)\b|\b\w+(?=\())/g,

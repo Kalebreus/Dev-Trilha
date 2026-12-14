@@ -1,0 +1,133 @@
+.desafio-repos {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+.desafio-repos > p {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+.desafio-repos .dr-paineis,
+.desafio-repos .dr-parametros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.desafio-repos .dr-parametros {
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+}
+.desafio-repos .dr-lacuna {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.desafio-repos .dr-parametros .dr-lacuna {
+  border-top: 0;
+  padding-top: 0;
+}
+.desafio-repos label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.desafio-repos code { font-size: 13px; }
+.desafio-repos select {
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px;
+  margin-inline: 2px;
+  font: 14px var(--mono);
+  background: var(--field);
+  border: 1px solid var(--muted2);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+.desafio-repos select[aria-invalid='true'] { border: 1px dashed var(--orange); }
+.desafio-repos select[aria-invalid='false'] { border-color: var(--green); }
+.desafio-repos .dr-dica:not(:empty) {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--orange);
+}
+.desafio-repos .dr-previa {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.desafio-repos .dr-url {
+  display: block;
+  margin: 8px 0 14px;
+  overflow-wrap: anywhere;
+}
+.desafio-repos .dr-resumo {
+  font-size: 13px;
+  color: var(--text);
+}
+.desafio-repos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.desafio-repos ul:not(:empty) { margin-top: 12px; }
+.desafio-repos .dr-dados {
+  color: var(--muted);
+  font: 13px/1.9 var(--mono);
+}
+.desafio-repos .dr-cartoes {
+  gap: 7px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr));
+  flex-wrap: wrap;
+}
+.desafio-repos .dr-cartoes li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+}
+.desafio-repos .dr-cartoes span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.desafio-repos .dr-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.desafio-repos .dr-resultado:not(:empty) {
+  color: var(--orange);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.desafio-repos .dr-resultado[data-acerto='true'] { color: var(--green); }
+.desafio-repos details { margin: 0; padding: 14px; font-size: 14px; }
+.desafio-repos ol { padding-left: 20px; margin: 10px 0 0; }
+.desafio-repos ol li + li { margin-top: 8px; }
+@container (max-width: 760px) {
+  .desafio-repos .dr-paineis { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@container (max-width: 420px) {
+  .desafio-repos select { font-size: 16px; min-height: 42px; }
+  .desafio-repos .dr-acoes button { flex: auto; }
+}
+@container (max-width: 420px) {
+  .desafio-repos .dr-cartoes li {
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 10px;
+  }
+}

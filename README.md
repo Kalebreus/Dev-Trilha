@@ -2,7 +2,7 @@
 
 [Abrir a trilha](https://kalebreus.github.io/Dev-Trilha/) · [Busca de perfis](https://kalebreus.github.io/Dev-Trilha/busca.html) · [Laboratório](https://kalebreus.github.io/Dev-Trilha/lab.html) · [Referências](https://kalebreus.github.io/Dev-Trilha/referencias.html)
 
-Aprenda a usar JavaScript para consultar uma API pública, exibir um perfil e listar repositórios. As seis aulas podem ser abertas em qualquer ordem. Marque suas favoritas ou retome a última etapa pela página inicial.
+Aprenda a usar JavaScript para consultar uma API pública, exibir um perfil e listar repositórios. As sete aulas podem ser abertas em qualquer ordem. Marque suas favoritas ou retome a última etapa pela página inicial.
 
 ## Aula 03 · Busca de perfis
 
@@ -15,6 +15,19 @@ Use a prévia para comparar o cartão com os dados recebidos. O botão Buscar co
 [Abra a aula](https://kalebreus.github.io/Dev-Trilha/seguidores.html), compare uma contagem zero com um dado ausente e explore [os módulos](https://kalebreus.github.io/Dev-Trilha/seguidores.html#modulos). Os totais de seguidores e de contas seguidas vêm da mesma consulta ao perfil.
 
 O [exemplo modular](https://kalebreus.github.io/Dev-Trilha/exemplo-modular/index.html) acompanha o [ZIP da aula](https://kalebreus.github.io/Dev-Trilha/perfil-modular.zip). O módulo githubApi.js consulta a API, profileView.js cria o cartão e index.js coordena o fluxo. A prévia da aula e o laboratório usam a mesma função de formatação do exemplo. Se editar os arquivos, gere o ZIP na pasta exemplo-modular com `zip -X ../perfil-modular.zip index.html index.js githubApi.js profileView.js styles.css`.
+
+## Aula 05 · Repositórios do usuário
+
+Na [aula de repositórios](https://kalebreus.github.io/Dev-Trilha/repositorios.html), consulte até dez projetos públicos por ordem de atualização. Compare os cartões com o JSON, acompanhe os dois `await`, veja cada transformação com `.map()` e ajuste a largura das colunas do CSS Grid. O [desafio](https://kalebreus.github.io/Dev-Trilha/repositorios.html#desafio) e os exemplos locais funcionam sem consultar a API.
+
+[Abra o exemplo](https://kalebreus.github.io/Dev-Trilha/exemplo-repos/index.html) ou [baixe o projeto completo](https://kalebreus.github.io/Dev-Trilha/repositorios.zip). A pasta `exemplo-repos/` contém os arquivos criados para a trilha. Se alterar o exemplo, atualize os dois pacotes nessa pasta.
+
+```sh
+zip -X js.zip index.js profileView.js githubApi.js
+zip -X ../repositorios.zip index.html index.js profileView.js githubApi.js styles.css
+```
+
+A [Aula 06](https://kalebreus.github.io/Dev-Trilha/intermediario.html) dá continuidade a esse projeto. Compare as ordenações por atualização e criação e use `subscribers_count` para exibir o total de observadores.
 
 ## Execução local
 

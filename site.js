@@ -34,6 +34,7 @@ const storage = (() => {
     basico: '2',
     busca: 'busca',
     seguidores: 'seguidores',
+    repositorios: 'repositorios',
     intermediario: '3',
     avancado: '4',
   }

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Liste os dez projetos mais recentes e mostre estrelas, forks e observadores."
+      content="Compare datas de criação e atualização e acrescente observadores aos cartões."
     />
-    <title>Repositórios e módulos ES6 | DevTrilha</title>
+    <title>Ordenação e estatísticas dos repositórios | DevTrilha</title>
     <link rel="icon" href="assets/terminal.svg" />
     <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
@@ -34,11 +34,12 @@
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
-        ><a data-route="seguidores" href="seguidores.html"
-          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"
+          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
         ><a aria-current="page" data-route="intermediario" href="intermediario.html"
-          ><span class="number">05</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
+          ><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -52,7 +53,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -71,7 +72,7 @@
           >
             <i data-lucide="panel-left" aria-hidden="true"></i></button
           ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
-          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Repositórios</span>
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Estatísticas</span>
         </div>
         <div class="tools">
           <button
@@ -90,118 +91,145 @@
       </header>
       <article id="conteudo">
         <div class="intro">
-          <div class="eyebrow">Aula 05 de 06 <span>·</span> Intermediário</div>
-          <h1>Repositórios e módulos ES6</h1>
-          <p>Liste os dez projetos mais recentes e mostre estrelas, forks e observadores.</p>
+          <div class="eyebrow">Aula 06 de 07 <span>·</span> Intermediário</div>
+          <h1>Ordenação e estatísticas dos repositórios</h1>
+          <p>Compare datas de criação e atualização e acrescente observadores aos cartões.</p>
         </div>
         <section>
-          <h2>Amplie o módulo da API</h2>
+          <h2>O que significa “mais recente”?</h2>
           <p>
-            Continue com o <a href="seguidores.html#arquivos">projeto modular da aula anterior</a>. Acrescente
-            as funções abaixo ao fim de <code>githubApi.js</code>. A primeira usa <code>created</code> para
-            ordenar pela criação. Troque por <code>pushed</code> se o critério for o envio mais recente de
-            código.
+            Comece pelo <a href="repositorios.html#arquivos">projeto de repositórios da Aula 05</a>. Para
+            comparar critérios, altere o
+            <a href="https://docs.github.com/en/rest/repos/repos" target="_blank" rel="noopener noreferrer"
+              >parâmetro <code>sort</code></a
+            >
+            de <code>fetchGithubRepos</code> em <code>githubApi.js</code>. Use
+            <code>direction=desc</code> para a ordem decrescente explícita.
+          </p>
+          <ul>
+            <li>
+              <code>updated</code> usa a última atualização. Um projeto antigo que ganhou uma atualização hoje
+              pode aparecer primeiro.
+            </li>
+            <li>
+              <code>created</code> usa a data de criação. É o critério do projeto final para listar os dez
+              projetos mais novos.
+            </li>
+            <li><code>pushed</code> usa a data do envio mais recente de código.</li>
+          </ul>
+          <p>
+            O GitHub ordena o conjunto antes de devolver a página. Ordenar localmente dez itens atualizados
+            pode deixar de fora um projeto recém-criado.
           </p>
           <details>
-            <summary>Ver código de githubApi.js</summary>
+            <summary>Consultar os dez mais novos por criação</summary>
             <pre>
-async function getJSON(path, signal) {
-  const response = await fetch(BASE_URL + path, { signal })
-  if (!response.ok) throw Error("HTTP " + response.status)
-  return response.json()
-}
-
-export function fetchRepos(login, signal) {
-  const path = "/users/" + encodeURIComponent(login) + "/repos"
-  return getJSON(path + "?type=owner&amp;sort=created&amp;direction=desc&amp;per_page=10", signal)
-}
-
+const path = "/users/" + encodeURIComponent(userName)
+  + "/repos?per_page=10&amp;sort=created&amp;direction=desc"</pre
+            >
+            <p>
+              Substitua a declaração de <code>path</code> em <code>fetchGithubRepos</code>. Em
+              <code>index.js</code> e <code>index.html</code>, troque “em ordem de atualização” por “em ordem
+              de criação” para que as mensagens descrevam a nova ordem.
+            </p>
+          </details>
+        </section>
+        <section>
+          <h2>Estrelas, forks e observadores</h2>
+          <p>
+            Uma estrela marca interesse. Um fork é uma cópia vinculada ao repositório original. Um observador
+            assina notificações. A listagem traz <code>stargazers_count</code> e <code>forks_count</code>. O
+            campo <code>watchers_count</code> repete a contagem de estrelas.
+          </p>
+          <p>
+            Para obter o número de observadores, leia <code>subscribers_count</code> nos
+            <a
+              href="https://docs.github.com/pt/rest/repos/repos#get-a-repository"
+              target="_blank"
+              rel="noopener noreferrer"
+              >detalhes do repositório</a
+            >. Em <code>githubApi.js</code>, reaproveite a função <code>request</code> da aula anterior.
+          </p>
+          <details>
+            <summary>Acrescente a githubApi.js</summary>
+            <pre>
 export function fetchDetails(fullName, signal) {
-  return getJSON("/repos/" + fullName, signal)
+  return request("/repos/" + fullName, signal, "Projeto indisponível.")
 }</pre
             >
           </details>
         </section>
         <section>
-          <h2>Mostre os repositórios</h2>
+          <h2>Guarde uma referência para cada cartão</h2>
           <p>
-            Em <code>profileView.js</code>, acrescente uma função que adiciona uma linha por projeto. Devolva
-            o elemento criado para completar os dados depois, sem apagar o perfil e seus contadores.
+            Em <code>profileView.js</code>, dentro de <code>renderRepos</code>, acrescente
+            <code>return cards</code> logo após <code>container.replaceChildren(...cards)</code>. No bloco da
+            lista vazia, use <code>return []</code>. Agora o índice de cada projeto serve também para
+            localizar seu cartão.
           </p>
           <details>
-            <summary>Ver código de profileView.js</summary>
+            <summary>Acrescente a profileView.js</summary>
             <pre>
-export function renderRepo(repo, container) {
-  const item = document.createElement("p")
-  item.textContent = [
-    repo.name, repo.language || "Sem linguagem",
-    repo.stargazers_count + " estrelas",
-    repo.forks_count + " forks"
-  ].join(" · ")
-  container.append(item)
-  return item
+export function showWatchers(card, count) {
+  const label = document.createElement("span")
+  label.textContent = "Observadores · " + formatCount(count)
+  card.querySelector(".repo-meta").append(label)
 }</pre
             >
           </details>
+          <p>
+            <code>formatCount</code> preserva o zero. Se uma consulta falhar, um travessão indica que o número
+            está indisponível.
+          </p>
         </section>
         <section>
-          <h2>Conte observadores</h2>
+          <h2>Complete os dados sem apagar a lista</h2>
           <p>
-            Uma estrela marca interesse. Um fork é uma cópia vinculada. Um observador assina notificações.
-            <code>watchers_count</code> repete a contagem de estrelas. Consulte os detalhes para ler
-            <code>subscribers_count</code>.
-          </p>
-          <p>
-            Adicione os imports no topo de <code>index.js</code> e a função abaixo no fim do arquivo. Nesta
-            primeira versão, cada consulta espera a anterior terminar.
+            Adicione os dois imports no topo de <code>index.js</code> e a função abaixo no fim do arquivo. A
+            versão sequencial facilita acompanhar cada resposta na aba Rede.
           </p>
           <details>
             <summary>Ver código de index.js</summary>
             <pre>
-import { fetchRepos, fetchDetails } from "./githubApi.js"
-import { renderRepo } from "./profileView.js"
+import { fetchDetails } from "./githubApi.js"
+import { showWatchers } from "./profileView.js"
 
-async function listar(login, signal) {
-  const repos = await fetchRepos(login, signal)
-  if (signal.aborted) return
-  if (!repos.length) profileResults.append(" Sem projetos públicos")
-  for (const repo of repos) {
+async function loadWatchers(repos, cards, signal) {
+  for (const [i, repo] of repos.entries()) {
     if (signal.aborted) return
-    const item = renderRepo(repo, profileResults)
     try {
       const info = await fetchDetails(repo.full_name, signal)
-      item.append(" · Observadores " + (info.subscribers_count ?? "—"))
+      if (!signal.aborted) showWatchers(cards[i], info.subscribers_count)
     } catch {
-      if (!signal.aborted) item.append(" · Observadores indisponíveis")
+      if (!signal.aborted) showWatchers(cards[i], null)
     }
   }
 }</pre
             >
           </details>
-        </section>
-        <section>
-          <h2>Ligue a lista à busca</h2>
           <p>
-            No evento <code>submit</code>, logo depois de
-            <code>if (!signal.aborted) renderProfile(userData, profileResults)</code>, acrescente este trecho.
-            Se a lista falhar, o perfil continua visível.
+            No segundo bloco <code>try</code>, substitua o trecho que começa com
+            <code>renderRepos(repos, repoGrid)</code> e termina na atribuição de
+            <code>repoStatus.textContent</code> pelo código abaixo. A lista aparece imediatamente, e os totais
+            de observadores chegam um a um.
           </p>
           <pre>
-if (signal.aborted) return
-try {
-  await listar(userData.login, signal)
-} catch {
-  if (!signal.aborted) profileResults.append(" Lista indisponível")
-}</pre
+const cards = renderRepos(repos, repoGrid)
+repoStatus.textContent = repos.length
+  ? "Exibindo " + repos.length + " em ordem de criação, do mais recente ao mais antigo."
+  : ""
+await loadWatchers(repos, cards, signal)</pre
           >
+          <p>Se manteve <code>sort=updated</code>, use “em ordem de atualização” na mensagem.</p>
           <p>
-            Busque duas contas. Confira se os dados anteriores desaparecem e compare a lista com o
-            <a href="lab.html">laboratório</a>.
+            Para dez repositórios, são até doze consultas por busca. O <a href="lab.html">laboratório</a> usa
+            lotes de três consultas e permite comparar a ordenação por criação e atualização. Na próxima aula,
+            vamos estudar limites e cancelamento.
           </p>
         </section>
         <footer class="lesson-nav">
-          <a class="back" href="seguidores.html"
-            ><i data-lucide="arrow-left" aria-hidden="true"></i>Seguidores</a
+          <a class="back" href="repositorios.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Repositórios</a
           >
           <div class="actions">
             <a id="skip" href="avancado.html">Avançar sem concluir</a

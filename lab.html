@@ -31,10 +31,11 @@
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
-        ><a data-route="seguidores" href="seguidores.html"
-          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
-        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"
+          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a aria-current="page" data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -48,7 +49,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -83,13 +84,28 @@
         </div>
         <section>
           <form class="flex">
+            <label for="order">Ordenar por</label
+            ><select
+              id="order"
+              style="
+                color: var(--text);
+                background: var(--field);
+                font: inherit;
+                border: 1px solid var(--line);
+                border-radius: 9px;
+                padding: 11px;
+              "
+            >
+              <option value="created">Criação</option>
+              <option value="updated">Atualização</option>
+            </select>
             <input
               id="input-search"
               aria-label="Login GitHub"
               placeholder="Digite um login, como octocat"
             /><button class="btn" id="btn-search">Buscar</button>
           </form>
-          <p>Simulações locais com dados fictícios</p>
+          <p>Selecione uma ordem antes de buscar ou simule com dados fictícios.</p>
           <div class="flex">
             <button data-case="0">Com projetos</button><button data-case="1">Sem projetos</button
             ><button data-case="2">Erro 404</button><button data-case="3">Sem conexão</button>

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Use async/await e map() para transformar uma lista de projetos em cartões responsivos com CSS Grid."
+    />
+    <title>Buscando os repositórios do usuário pela API do GitHub | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="busca.css" />
+    <link rel="stylesheet" href="repositorios.css" />
+    <link rel="stylesheet" href="desafio-repos.css" />
+  </head>
+  <body data-page="repositorios">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a aria-current="page" data-route="repositorios" href="repositorios.html"
+          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Repositórios</span>
+        </div>
+        <div class="tools">
+          <a href="#apoio" class="material-link" title="Material da aula" aria-label="Material da aula"
+            ><i data-lucide="folder-down" aria-hidden="true"></i>Materiais</a
+          ><button
+            id="fav"
+            type="button"
+            class="icon-btn"
+            aria-label="Favoritar aula"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i></button
+          ><button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">
+            Aula 05 de 07 <span>·</span> Intermediário<span>·</span>
+            <i data-lucide="clock-3" aria-hidden="true"></i> 25 min
+          </div>
+          <h1>Buscando os repositórios do usuário pela API do GitHub</h1>
+          <p>
+            Use async/await e map() para transformar uma lista de projetos em cartões responsivos com CSS
+            Grid.
+          </p>
+        </div>
+        <div class="steps" id="etapas" role="group" aria-label="Etapas da aula">
+          <button id="api" data-step="api" aria-pressed="true"><span>1</span>API</button>
+          <button id="await" data-step="await" aria-pressed="false"><span>2</span>async/await</button>
+          <button id="map" data-step="map" aria-pressed="false"><span>3</span>map()</button>
+          <button id="grid" data-step="grid" aria-pressed="false"><span>4</span>CSS Grid</button>
+          <button id="desafio" data-step="desafio" aria-pressed="false"><span>5</span>Desafio</button>
+        </div>
+        <div class="workspace">
+          <div class="lesson-content">
+            <div data-part="api">
+              <h2 tabindex="-1">Do perfil à lista de projetos</h2>
+              <p>
+                Na <a href="seguidores.html">aula anterior</a>, recebemos um objeto com os dados da conta.
+                Acrescente <code>/repos</code> ao endereço para pedir os repositórios públicos. A resposta
+                agora é um <strong>array</strong>, uma lista de objetos.
+              </p>
+              <pre data-file="githubApi.js">
+const login = "octocat"
+const base = "https://api.github.com/users/"
+const path = encodeURIComponent(login) + "/repos"
+const url = base + path + "?per_page=10&amp;sort=updated"</pre
+              >
+              <dl class="params">
+                <div>
+                  <dt><code>per_page=10</code></dt>
+                  <dd>Até dez projetos na primeira página. Se houver só quatro, você recebe quatro.</dd>
+                </div>
+                <div>
+                  <dt><code>sort=updated</code></dt>
+                  <dd>Ordena pela última atualização, da mais recente para a mais antiga por padrão.</dd>
+                </div>
+              </dl>
+              <div class="hint">
+                <i data-lucide="lightbulb"></i>
+                <p>
+                  <strong>Sua vez</strong> Busque um login e alterne entre “Cartões” e “JSON”. Encontre
+                  <code>name</code> e <code>stargazers_count</code> do primeiro projeto.
+                </p>
+              </div>
+            </div>
+            <div data-part="await" hidden>
+              <h2 tabindex="-1">Por que usar dois awaits?</h2>
+              <p>
+                Uma função <code>async</code> devolve uma promessa. Dentro dela, <code>await</code> pausa a
+                execução daquela função até a promessa se resolver ou falhar. O navegador continua respondendo
+                aos cliques.
+              </p>
+              <pre data-file="githubApi.js">
+export async function fetchGithubRepos(login, signal) {
+  const base = "https://api.github.com/users/"
+  const url = base + encodeURIComponent(login)
+    + "/repos?per_page=10&amp;sort=updated"
+  const response = await fetch(url, { signal })
+  if (!response.ok) {
+    throw Error("HTTP " + response.status)
+  }
+  return await response.json()
+}</pre
+              >
+              <p>
+                O primeiro <code>await</code> aguarda os cabeçalhos e o status. O segundo aguarda a leitura e
+                a interpretação do corpo JSON. Um <code>404</code> chega como resposta HTTP e precisa da
+                verificação de <code>response.ok</code>.
+              </p>
+              <p>
+                Em <code>index.js</code>, envolva a chamada em <code>try/catch</code>. Se apenas a lista
+                falhar, mantenha o perfil visível. O argumento opcional <code>signal</code> permite cancelar a
+                requisição quando a pessoa inicia outra busca.
+              </p>
+              <div class="hint">
+                <i data-lucide="play"></i>
+                <p>
+                  <strong>Sua vez</strong> Simule uma lista vazia e um erro 404. Observe qual deles chega à
+                  leitura do JSON.
+                </p>
+              </div>
+            </div>
+            <div data-part="map" hidden>
+              <h2 tabindex="-1">Um cartão por item</h2>
+              <p>
+                <code>map()</code> chama uma função para cada item e cria um novo array com os valores
+                retornados. Se a entrada tem três projetos, teremos três elementos HTML na mesma ordem.
+              </p>
+              <pre data-file="profileView.js">
+function createRepoCard(repo) {
+  const card = document.createElement("article")
+  const title = document.createElement("h3")
+  title.textContent = repo.name
+  const stats = document.createElement("p")
+  stats.textContent = (repo.language || "Sem linguagem")
+    + " · " + repo.stargazers_count
+    + " estrelas · " + repo.forks_count + " forks"
+  card.append(title, stats)
+  return card
+}</pre
+              >
+              <p>
+                O <code>return</code> entrega o cartão para o novo array. <code>map()</code> sozinho não
+                atualiza a página. Passe os elementos ao contêiner com <code>replaceChildren(...cards)</code>.
+                Os três pontos separam os itens em argumentos.
+              </p>
+              <pre data-file="profileView.js">
+export function renderRepos(repos, container) {
+  if (!repos.length) {
+    container.textContent = "Nenhum projeto público."
+    return
+  }
+  const cards = repos.map(createRepoCard)
+  container.replaceChildren(...cards)
+}</pre
+              >
+              <div class="hint">
+                <i data-lucide="braces"></i>
+                <p>
+                  <strong>Sua vez</strong> Escolha outro item na prévia. O que acontece com o cartão quando
+                  <code>language</code> vale <code>null</code>? Teste o último projeto do exemplo.
+                </p>
+              </div>
+            </div>
+            <div data-part="grid" hidden>
+              <h2 tabindex="-1">Faça a grade caber na tela</h2>
+              <p>
+                No HTML, crie um contêiner com a classe <code>repo-grid</code>. Cada cartão inserido como
+                filho direto ocupa uma célula. A quantidade de colunas depende do espaço disponível.
+              </p>
+              <pre data-file="styles.css">
+.repo-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 180px), 1fr)
+  );
+}
+
+.repo-grid &gt; article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+}</pre
+              >
+              <p>
+                <code>auto-fit</code> encaixa as colunas que couberem. <code>minmax()</code> define o
+                intervalo de largura e <code>1fr</code> divide o espaço restante entre elas. Usar
+                <code>min(100%, 180px)</code> evita que o mínimo ultrapasse o contêiner.
+              </p>
+              <p>
+                Com 400 px disponíveis, duas colunas de 180 px e um intervalo de 12 px ocupam 372 px. Com 360
+                px disponíveis, a grade passa a uma coluna.
+              </p>
+              <div class="hint">
+                <i data-lucide="sliders-horizontal"></i>
+                <p>
+                  <strong>Sua vez</strong> Mude a largura mínima até a grade passar de duas colunas para uma.
+                  Nenhuma nova requisição é necessária.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <section class="sandbox" id="api-preview">
+              <div class="flex preview-heading">
+                <h2><i data-lucide="folder-git-2"></i>Repositórios</h2>
+                <div class="switch" role="group" aria-label="Formato da resposta">
+                  <button data-view="cards" aria-pressed="true">Cartões</button>
+                  <button data-view="json" aria-pressed="false">JSON</button>
+                </div>
+              </div>
+              <form id="search" class="search">
+                <label for="input-search">Login do GitHub</label>
+                <div>
+                  <div class="input-wrap">
+                    <i data-lucide="github"></i
+                    ><input
+                      id="input-search"
+                      type="search"
+                      autocomplete="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      placeholder="Ex. octocat"
+                    />
+                  </div>
+                  <button id="btn-search" class="btn" type="submit">
+                    <i data-lucide="search"></i>Buscar
+                  </button>
+                </div>
+              </form>
+              <div class="endpoint">
+                <code><b>GET</b> <span id="path"></span></code>
+              </div>
+              <div class="flex results-bar">
+                <span id="result-label" role="status"></span
+                ><button id="restore" hidden><i data-lucide="rotate-ccw"></i>Usar exemplo</button>
+              </div>
+              <div id="repo-results" role="region" aria-label="Repositórios retornados"></div>
+            </section>
+            <section class="sandbox" id="await-preview" hidden>
+              <div class="preview-heading">
+                <h2><i data-lucide="activity"></i>Simulador de requisição</h2>
+              </div>
+              <p class="help">Escolha uma resposta e acompanhe a execução sem usar a API.</p>
+              <div id="scenarios" class="switch" role="group" aria-label="Resposta simulada">
+                <button data-mode="success" aria-pressed="true">Sucesso</button>
+                <button data-mode="empty" aria-pressed="false">Lista vazia</button>
+                <button data-mode="error" aria-pressed="false">Erro 404</button>
+              </div>
+              <ol class="timeline">
+                <li><strong>Enviar requisição</strong><code>await fetch(url)</code></li>
+                <li><strong>Conferir o status</strong><code>response.ok</code></li>
+                <li><strong>Ler o corpo</strong><code>await response.json()</code></li>
+                <li><strong>Atualizar a página</strong><code>renderRepos(repos, container)</code></li>
+              </ol>
+              <div class="console" role="status" id="trace-message">Pronto para executar.</div>
+              <button class="btn" id="run"><i data-lucide="play"></i>Executar simulação</button>
+            </section>
+            <section class="sandbox" id="map-preview" hidden>
+              <div class="preview-heading">
+                <h2><i data-lucide="repeat-2"></i>Como o map() transforma a lista</h2>
+              </div>
+              <div class="flex results-bar">
+                <span class="subset"></span><button data-example>Usar exemplo</button>
+              </div>
+              <label for="repo-select">Item do array</label
+              ><select id="repo-select"></select>
+              <div class="io-label">Entrada <code id="input-index"></code></div>
+              <pre id="one-json"></pre>
+              <div class="transform"><i data-lucide="arrow-down"></i><code>createRepoCard(repo)</code></div>
+              <div class="io-label">Saída <code id="output-index"></code></div>
+              <div id="one-card"></div>
+            </section>
+            <section class="sandbox" id="grid-preview" hidden>
+              <div class="preview-heading">
+                <h2><i data-lucide="panels-top-left"></i>Grade responsiva</h2>
+              </div>
+              <div class="flex results-bar">
+                <span class="subset"></span><button data-example>Usar exemplo</button>
+              </div>
+              <div class="flex">
+                <label for="size">Largura mínima</label><output id="size-value" for="size"></output>
+              </div>
+              <input type="range" id="size" value="180" min="100" max="360" step="5" />
+              <div class="console"><code id="live-css"></code></div>
+              <div class="flex grid-data">
+                <span id="columns" role="status"></span><button id="reset-size">Restaurar 180 px</button>
+              </div>
+              <div
+                class="demo-grid"
+                id="live-grid"
+                role="region"
+                aria-label="Prévia da grade de cartões"
+              ></div>
+            </section>
+          </div>
+        </div>
+        <section id="task" hidden>
+          <h2 tabindex="-1">Da consulta à grade de repositórios</h2>
+          <div id="exercise"></div>
+          <div id="passed" hidden><i data-lucide="circle-check"></i>Desafio resolvido</div>
+        </section>
+        <div class="step-actions">
+          <button id="prev"><i data-lucide="arrow-left"></i>Anterior</button>
+          <span id="counter" aria-live="polite">Etapa 1 de 5</span>
+          <button class="btn" id="next"><span>Próxima etapa</span><i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="support" id="apoio" tabindex="-1">
+          <h2>Material da aula</h2>
+          <details id="arquivos" open>
+            <summary><i data-lucide="folder-down"></i>Projeto da aula</summary>
+            <p>
+              Esta versão do DevTrilha continua o <a href="seguidores.html#arquivos">visualizador modular</a>.
+              Ela faz duas consultas por busca bem-sucedida, uma para o perfil e outra para os repositórios. A
+              prévia da etapa API consulta apenas a lista.
+            </p>
+            <div class="actions">
+              <a class="btn" download href="repositorios.zip"
+                ><i data-lucide="download"></i>Baixar projeto ZIP</a
+              >
+              <a class="secondary" href="exemplo-repos/index.html" target="_blank" rel="noopener"
+                >Abrir exemplo<i data-lucide="external-link"></i
+              ></a>
+            </div>
+            <p>
+              Extraia o projeto, abra a pasta no VS Code e inicie o Live Server em <code>index.html</code>.
+              Outra opção é executar <code>python -m http.server 8000</code> na pasta e acessar
+              <code>http://localhost:8000/</code>. Os módulos exigem um servidor HTTP.
+            </p>
+            <div class="files">
+              <a class="file" download href="exemplo-repos/js.zip"
+                ><i data-lucide="archive"></i>js.zip<i data-lucide="download"></i
+              ></a>
+              <a class="file" download href="exemplo-repos/styles.css"
+                ><i data-lucide="file-code-2"></i>styles.css<i data-lucide="download"></i
+              ></a>
+              <a class="file" download href="exemplo-repos/index.html"
+                ><i data-lucide="file-code-2"></i>index.html<i data-lucide="download"></i
+              ></a>
+            </div>
+            <p>
+              Se baixar os arquivos avulsos, extraia os três arquivos de <code>js.zip</code> ao lado do HTML e
+              do CSS. Use o novo HTML porque ele já inclui a área da lista.
+            </p>
+          </details>
+          <details id="montagem">
+            <summary><i data-lucide="blocks"></i>Como adaptar o projeto da Aula 04</summary>
+            <p>
+              Para montar uma versão simples à mão, comece com uma cópia do
+              <a href="perfil-modular.zip" download>projeto da Aula 04</a>. Se já baixou a versão completa
+              desta aula, use estes passos para comparar os arquivos.
+            </p>
+            <ol class="guide-list">
+              <li>
+                No fim de <code>githubApi.js</code>, cole a função da etapa <a href="#await">async/await</a>.
+                Ela já monta a URL apresentada na primeira etapa.
+              </li>
+              <li>
+                Adicione as duas funções da etapa <a href="#map">map()</a> ao fim de
+                <code>profileView.js</code>. Copie o estilo da etapa <a href="#grid">CSS Grid</a> para
+                <code>styles.css</code>.
+              </li>
+              <li>
+                No <code>index.html</code>, antes de <code>&lt;/main&gt;</code>, crie um espaço para a lista.
+                Mantenha a área do perfil separada para que um erro na lista preserve o cartão do usuário.
+              </li>
+            </ol>
+            <pre data-file="index.html">&lt;div class="repo-grid" aria-live="polite"&gt;&lt;/div&gt;</pre>
+            <p>
+              No início de <code>index.js</code>, acrescente estas linhas. Mantenha as importações da Aula 04.
+            </p>
+            <pre data-file="index.js">
+import { fetchGithubRepos } from "./githubApi.js"
+import { renderRepos } from "./profileView.js"
+
+const repoGrid = document.querySelector(".repo-grid")</pre
+            >
+            <p>
+              Logo após <code>currentSearch?.abort()</code>, insira <code>repoGrid.replaceChildren()</code>
+              para limpar a busca anterior. Dentro do mesmo evento, substitua apenas o bloco
+              <code>try/catch</code> pelo trecho abaixo. Preserve o fechamento <code>})</code> do evento.
+            </p>
+            <pre data-file="index.js">
+try {
+  const user = await fetchGithubUser(userName, signal)
+  if (signal.aborted) return
+  renderProfile(user, profileResults)
+} catch (error) {
+  if (!signal.aborted) profileResults.textContent = error.message
+  return
+}
+
+repoGrid.textContent = "Buscando repositórios…"
+try {
+  const repos = await fetchGithubRepos(userName, signal)
+  if (!signal.aborted) renderRepos(repos, repoGrid)
+} catch (error) {
+  if (!signal.aborted) repoGrid.textContent = error.message
+}</pre
+            >
+            <p>
+              Busque <code>octocat</code> e confira o perfil seguido dos cartões. Depois, apague o login e
+              pressione Enter. Os projetos da consulta anterior devem desaparecer.
+            </p>
+          </details>
+          <details id="pratica">
+            <summary><i data-lucide="list-checks"></i>Prática guiada e testes</summary>
+            <ol class="guide-list">
+              <li>
+                <strong>Inspecione a resposta.</strong> Busque <code>octocat</code> e abra a aba Rede no
+                navegador. Filtre por Fetch/XHR. Compare os nomes e as datas <code>updated_at</code> dos dois
+                primeiros objetos com a ordem dos cartões.
+              </li>
+              <li>
+                <strong>Altere o limite.</strong> Em <code>githubApi.js</code>, mude
+                <code>per_page=10</code> para <code>per_page=3</code>. Recarregue a página e verifique se
+                aparecem no máximo três cartões. Restaure o valor inicial depois.
+              </li>
+              <li>
+                <strong>Teste uma lista vazia.</strong> Em <code>index.js</code>, substitua temporariamente a
+                chamada de renderização por <code>renderRepos([], repoGrid)</code>. A lista deve exibir uma
+                mensagem e o perfil deve permanecer visível. Desfaça a alteração.
+              </li>
+              <li>
+                <strong>Redimensione a janela.</strong> O projeto completo reserva 310 px para cada cartão,
+                pois ele também exibe a data. Experimente o mínimo de 180 px da prévia. Confira se um nome
+                longo quebra a linha sem criar rolagem horizontal.
+              </li>
+            </ol>
+            <p>
+              Na <a href="intermediario.html">próxima aula</a>, você vai comparar critérios de ordenação e
+              adicionar o número de observadores aos mesmos cartões.
+            </p>
+          </details>
+          <details id="ia">
+            <summary><i data-lucide="sparkles"></i>Como praticar com IA e VS Code</summary>
+            <p>
+              Os exemplos funcionam sem serviços de IA. Para praticar com as ferramentas da aula, use uma
+              instrução por vez, leia a mudança proposta e valide o resultado. Não envie chaves ou dados
+              privados.
+            </p>
+            <h3>
+              <a target="_blank" rel="noopener noreferrer" href="https://geminicli.com/docs/">Gemini CLI</a> ·
+              JavaScript
+            </h3>
+            <p>
+              A aula usa o Gemini CLI. Para usuários do plano gratuito e do Google One, o Google passou a
+              oferecer o
+              <a href="https://antigravity.google" target="_blank" rel="noopener noreferrer"
+                >Antigravity CLI</a
+              >
+              em seu lugar. Você pode usar a mesma instrução nos dois.
+            </p>
+            <pre data-prompt="Consulta à API">
+No meu módulo githubApi.js, analise a função de busca de perfil. Proponha uma função fetchGithubRepos que busque até 10 repositórios públicos por atualização. Explique o status HTTP, a leitura do JSON e o cancelamento da busca anterior. Mostre como testar sem fazer alterações nos arquivos.</pre
+            >
+            <h3>
+              <a target="_blank" rel="noopener noreferrer" href="https://docs.github.com/pt/copilot"
+                >GitHub Copilot</a
+              >
+              · CSS
+            </h3>
+            <pre data-prompt="Cartões responsivos">
+Sugira CSS para .repo-grid com auto-fit e minmax. Cada cartão deve acomodar um nome longo, descrição, linguagem, estrelas e forks. Justifique o tamanho mínimo escolhido e explique como verificar o layout em telas de 320 px.</pre
+            >
+            <h3>
+              <a target="_blank" rel="noopener noreferrer" href="https://notebooklm.google.com/"
+                >NotebookLM</a
+              >
+              · Documentação
+            </h3>
+            <pre data-prompt="Revisão com fontes">
+Usando a documentação que adicionei como fonte, compare sort=created, sort=updated e sort=pushed na listagem de repositórios de um usuário. Cite as seções consultadas e crie três perguntas para eu testar meu entendimento.</pre
+            >
+            <p>
+              No
+              <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VS Code</a>,
+              confira a diferença entre os arquivos antes de aceitar mudanças. Teste o projeto com a extensão
+              <a
+                href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Live Server</a
+              >.
+            </p>
+          </details>
+          <details id="fontes">
+            <summary><i data-lucide="library"></i>Documentação, livros e vídeos</summary>
+            <div class="resources">
+              <a
+                class="resource"
+                href="https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub · Listar repositórios de um usuário</strong
+                  ><span>Confira os parâmetros, o formato do array e as respostas HTTP.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://api.github.com/users/octocat/repos?per_page=10&amp;sort=updated"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="braces" aria-hidden="true"></i>
+                <div>
+                  <strong>API · Projetos de octocat</strong
+                  ><span>Abra o JSON da rota /users/octocat/repos?per_page=10&amp;sort=updated.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Array.prototype.map()</strong
+                  ><span>Veja o que a função recebe em cada chamada e como o array de saída é criado.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Funções assíncronas</strong
+                  ><span>Revise async, await e a relação entre retornos, erros e promessas.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://css-tricks.com/snippets/css/complete-guide-grid/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="layout-grid" aria-hidden="true"></i>
+                <div>
+                  <strong>CSS-Tricks · Guia de CSS Grid</strong
+                  ><span>Guia ilustrado em inglês. Compare repeat(), minmax() e auto-fit.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://www.origamid.com/projetos/css-grid-layout-guia-completo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="layout-grid" aria-hidden="true"></i>
+                <div>
+                  <strong>Origamid · CSS Grid Layout</strong
+                  ><span>Guia em português com demonstrações das propriedades de grade.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://braziljs.github.io/eloquente-javascript/05_higher_order.html#map"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>JavaScript Eloquente · Marijn Haverbeke</strong
+                  ><span>Livro gratuito em português. Vá à seção sobre map no capítulo 5.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://braziljs.github.io/eloquente-javascript/11_async.html#h-IBzLnlGcih"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>JavaScript Eloquente · Capítulo 11</strong
+                  ><span>Leia sobre funções assíncronas e compare a execução antes e depois do await.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://www.youtube.com/watch?v=JbzcLKiTThk"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Dev Soutinho · map e forEach</strong
+                  ><span>Vídeo em português para entender como implementar os dois métodos.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://www.youtube.com/origamid"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Origamid · Canal no YouTube</strong
+                  ><span>Explore as aulas de layouts responsivos e JavaScript.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i
+              ></a>
+            </div>
+            <a class="back" href="referencias.html">Toda a biblioteca<i data-lucide="arrow-right"></i></a>
+          </details>
+          <details id="notas">
+            <summary>
+              <i data-lucide="notebook-pen" aria-hidden="true"></i>Minhas anotações e avaliação
+            </summary>
+            <p>Suas anotações e sua avaliação ficam apenas neste navegador.</p>
+            <label for="note">Comentários sobre a aula</label
+            ><textarea id="note" rows="4" placeholder="O que aprendi? Que dúvida quero rever?"></textarea>
+            <div class="flex">
+              <div class="stars" role="group" aria-label="Avaliar aula">
+                <button class="star" type="button" data-star="1" aria-label="1 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="2" aria-label="2 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="3" aria-label="3 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="4" aria-label="4 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="5" aria-label="5 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="saved" role="status"></span>
+            </div>
+          </details>
+        </div>
+        <footer class="lesson-nav">
+          <a class="back" href="seguidores.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Seguidores</a
+          >
+          <div class="actions">
+            <a id="skip" href="intermediario.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="intermediario.html">
+              Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+    <script type="module" src="repositorios.js"></script>
+  </body>
+</html>

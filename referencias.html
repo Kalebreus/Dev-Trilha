@@ -34,10 +34,11 @@
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
         ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
-        ><a data-route="seguidores" href="seguidores.html"
-          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
-        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
+        ><a data-route="seguidores" href="seguidores.html"><span class="number">04</span>Seguidores</a
+        ><a data-route="repositorios" href="repositorios.html"
+          ><span class="number">05</span>Repositórios<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">06</span>Estatísticas</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">07</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -51,7 +52,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="7" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -83,6 +84,76 @@
           <div class="eyebrow">JavaScript · Referências</div>
           <h1>Biblioteca de estudos</h1>
           <p>Encontre a documentação, os livros e os vídeos que acompanham a trilha.</p>
+        </div>
+        <h2>Repositórios, map() e CSS Grid</h2>
+        <div class="resources">
+          <a
+            class="resource"
+            href="https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="github" aria-hidden="true"></i>
+            <div>
+              <strong>GitHub · Listar repositórios de um usuário</strong
+              ><span>Confira os parâmetros, o formato do array e as respostas HTTP.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="globe" aria-hidden="true"></i>
+            <div>
+              <strong>MDN · Array.prototype.map()</strong
+              ><span>Veja o que a função recebe em cada chamada e como o array de saída é criado.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://css-tricks.com/snippets/css/complete-guide-grid/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="layout-grid" aria-hidden="true"></i>
+            <div>
+              <strong>CSS-Tricks · Guia de CSS Grid</strong
+              ><span>Guia ilustrado em inglês. Compare repeat(), minmax() e auto-fit.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://www.origamid.com/projetos/css-grid-layout-guia-completo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="layout-grid" aria-hidden="true"></i>
+            <div>
+              <strong>Origamid · CSS Grid Layout</strong
+              ><span>Guia em português com demonstrações das propriedades de grade.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://braziljs.github.io/eloquente-javascript/05_higher_order.html#map"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="book-open" aria-hidden="true"></i>
+            <div>
+              <strong>JavaScript Eloquente · Marijn Haverbeke</strong
+              ><span>Livro gratuito em português. Vá à seção sobre map no capítulo 5.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+          ><a
+            class="resource"
+            href="https://www.youtube.com/watch?v=JbzcLKiTThk"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-lucide="youtube" aria-hidden="true"></i>
+            <div>
+              <strong>Dev Soutinho · map e forEach</strong
+              ><span>Vídeo em português para entender como implementar os dois métodos.</span>
+            </div>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i
+          ></a>
         </div>
         <h2>Seguidores e módulos</h2>
         <div class="resources">
