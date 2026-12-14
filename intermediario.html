@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Organize seu código em módulos e liste os dez projetos mais recentes."
+      content="Liste os dez projetos mais recentes e mostre estrelas, forks e observadores."
     />
     <title>Repositórios e módulos ES6 | DevTrilha</title>
     <link rel="icon" href="assets/terminal.svg" />
@@ -33,11 +33,12 @@
         <div class="nav-label">Trilha de estudos</div>
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
-        ><a data-route="busca" href="busca.html"
-          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"
+          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
         ><a aria-current="page" data-route="intermediario" href="intermediario.html"
-          ><span class="number">04</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+          ><span class="number">05</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -51,7 +52,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -89,47 +90,56 @@
       </header>
       <article id="conteudo">
         <div class="intro">
-          <div class="eyebrow">Aula 04 de 05 <span>·</span> Intermediário</div>
+          <div class="eyebrow">Aula 05 de 06 <span>·</span> Intermediário</div>
           <h1>Repositórios e módulos ES6</h1>
-          <p>Organize seu código em módulos e liste os dez projetos mais recentes.</p>
+          <p>Liste os dez projetos mais recentes e mostre estrelas, forks e observadores.</p>
         </div>
         <section>
-          <h2>Separe rede e tela</h2>
+          <h2>Amplie o módulo da API</h2>
           <p>
-            Um módulo exporta funções que outros arquivos importam. Crie api.js para concentrar as regras
-            HTTP. Assim a busca pode ser testada sem a página.
+            Continue com o <a href="seguidores.html#arquivos">projeto modular da aula anterior</a>. Acrescente
+            as funções abaixo ao fim de <code>githubApi.js</code>. A primeira usa <code>created</code> para
+            ordenar pela criação. Troque por <code>pushed</code> se o critério for o envio mais recente de
+            código.
           </p>
           <details>
-            <summary>Ver exemplo em JavaScript</summary>
+            <summary>Ver código de githubApi.js</summary>
             <pre>
-export async function obter(caminho, signal) {
-  const r = await fetch(&quot;https://api.github.com&quot; + caminho, { signal })
-  if (!r.ok) throw Error(&quot;HTTP &quot; + r.status)
-  return r.json()
+async function getJSON(path, signal) {
+  const response = await fetch(BASE_URL + path, { signal })
+  if (!response.ok) throw Error("HTTP " + response.status)
+  return response.json()
+}
+
+export function fetchRepos(login, signal) {
+  const path = "/users/" + encodeURIComponent(login) + "/repos"
+  return getJSON(path + "?type=owner&amp;sort=created&amp;direction=desc&amp;per_page=10", signal)
+}
+
+export function fetchDetails(fullName, signal) {
+  return getJSON("/repos/" + fullName, signal)
 }</pre
             >
           </details>
         </section>
         <section>
-          <h2>Escolha a ordem</h2>
+          <h2>Mostre os repositórios</h2>
           <p>
-            Use o exemplo da <a href="busca.html#arquivos">aula anterior</a>. Troque a tag do script por
-            <code>&lt;script type="module" src="./index.js"&gt;&lt;/script&gt;</code> e rode com o Live
-            Server. Importe obter no início de index.js e coloque a função listar no fim. O parâmetro created
-            ordena pela criação. Use pushed se o critério for o envio mais recente de código.
+            Em <code>profileView.js</code>, acrescente uma função que adiciona uma linha por projeto. Devolva
+            o elemento criado para completar os dados depois, sem apagar o perfil e seus contadores.
           </p>
           <details>
-            <summary>Ver exemplo em JavaScript</summary>
+            <summary>Ver código de profileView.js</summary>
             <pre>
-import { obter } from &quot;./api.js&quot;
-async function listar(login, signal) {
-  const repos = await obter(&quot;/users/&quot; + login + &quot;/repos?type=owner&amp;sort=created&amp;direction=desc&amp;per_page=10&quot;, signal)
-  if (!repos.length) saida.append(&quot; Sem projetos públicos&quot;)
-  for (const r of repos) {
-    const item = document.createElement(&quot;p&quot;)
-    item.textContent = [r.name, r.language || &quot;Sem linguagem&quot;, r.stargazers_count + &quot; estrelas&quot;, r.forks_count + &quot; forks&quot;].join(&quot; · &quot;)
-    saida.append(item)
-  }
+export function renderRepo(repo, container) {
+  const item = document.createElement("p")
+  item.textContent = [
+    repo.name, repo.language || "Sem linguagem",
+    repo.stargazers_count + " estrelas",
+    repo.forks_count + " forks"
+  ].join(" · ")
+  container.append(item)
+  return item
 }</pre
             >
           </details>
@@ -138,42 +148,60 @@ async function listar(login, signal) {
           <h2>Conte observadores</h2>
           <p>
             Uma estrela marca interesse. Um fork é uma cópia vinculada. Um observador assina notificações.
-            watchers_count repete a contagem de estrelas. Dentro do laço, depois de inserir o item, consulte o
-            detalhe. A versão sequencial facilita a depuração.
+            <code>watchers_count</code> repete a contagem de estrelas. Consulte os detalhes para ler
+            <code>subscribers_count</code>.
+          </p>
+          <p>
+            Adicione os imports no topo de <code>index.js</code> e a função abaixo no fim do arquivo. Nesta
+            primeira versão, cada consulta espera a anterior terminar.
           </p>
           <details>
-            <summary>Ver exemplo em JavaScript</summary>
+            <summary>Ver código de index.js</summary>
             <pre>
-try {
-  const info = await obter(&quot;/repos/&quot; + r.full_name, signal)
-  item.append(&quot; · Observadores &quot; + (info.subscribers_count ?? &quot;—&quot;))
-} catch { item.append(&quot; · Observadores indisponíveis&quot;) }</pre
+import { fetchRepos, fetchDetails } from "./githubApi.js"
+import { renderRepo } from "./profileView.js"
+
+async function listar(login, signal) {
+  const repos = await fetchRepos(login, signal)
+  if (signal.aborted) return
+  if (!repos.length) profileResults.append(" Sem projetos públicos")
+  for (const repo of repos) {
+    if (signal.aborted) return
+    const item = renderRepo(repo, profileResults)
+    try {
+      const info = await fetchDetails(repo.full_name, signal)
+      item.append(" · Observadores " + (info.subscribers_count ?? "—"))
+    } catch {
+      if (!signal.aborted) item.append(" · Observadores indisponíveis")
+    }
+  }
+}</pre
             >
           </details>
         </section>
         <section>
           <h2>Ligue a lista à busca</h2>
           <p>
-            Dentro de <code>buscar</code>, logo depois de
-            <code>if (!signal.aborted) mostrarPerfil(usuario)</code>, acrescente o trecho a seguir. Se a lista
-            falhar, o perfil continua visível.
+            No evento <code>submit</code>, logo depois de
+            <code>if (!signal.aborted) renderProfile(userData, profileResults)</code>, acrescente este trecho.
+            Se a lista falhar, o perfil continua visível.
           </p>
           <pre>
 if (signal.aborted) return
 try {
-  await listar(usuario.login, signal)
+  await listar(userData.login, signal)
 } catch {
-  if (!signal.aborted) saida.append(" Lista indisponível")
+  if (!signal.aborted) profileResults.append(" Lista indisponível")
 }</pre
           >
           <p>
-            Use <code>usuario.followers</code> e <code>usuario.following</code> em
-            <code>mostrarPerfil</code> para exibir quantas pessoas seguem a conta e quantas ela segue.
+            Busque duas contas. Confira se os dados anteriores desaparecem e compare a lista com o
+            <a href="lab.html">laboratório</a>.
           </p>
         </section>
         <footer class="lesson-nav">
-          <a class="back" href="busca.html"
-            ><i data-lucide="arrow-left" aria-hidden="true"></i>Busca de perfis</a
+          <a class="back" href="seguidores.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Seguidores</a
           >
           <div class="actions">
             <a id="skip" href="avancado.html">Avançar sem concluir</a

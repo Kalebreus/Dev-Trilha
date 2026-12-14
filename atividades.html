@@ -30,10 +30,11 @@
         <div class="nav-label">Trilha de estudos</div>
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
-        ><a data-route="busca" href="busca.html"
-          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
-        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
-        ><a data-route="avancado" href="avancado.html"><span class="number">05</span>Erros e limites</a>
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"
+          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
           ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
@@ -47,7 +48,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -149,7 +150,22 @@
             Some uma para o perfil, uma para a lista e sete para os detalhes.
           </details>
         </section>
-        <a class="btn" href="projeto.html">Projeto final<i data-lucide="arrow-right"></i></a>
+        <h2>Desafios das aulas</h2>
+        <div class="cards">
+          <a class="card" href="busca.html#desafio"
+            ><strong><i data-lucide="search"></i>Busca de perfis<i data-lucide="arrow-up-right"></i></strong>
+            <p>Complete a função que consulta a API do GitHub.</p></a
+          >
+          <a class="card" href="seguidores.html#desafio"
+            ><strong
+              ><i data-lucide="users-round"></i>Seguidores e módulos<i data-lucide="arrow-up-right"></i
+            ></strong>
+            <p>Associe os totais e escolha o arquivo certo para cada tarefa.</p></a
+          >
+        </div>
+        <div class="lesson-nav">
+          <a class="btn" href="projeto.html">Projeto final<i data-lucide="arrow-right"></i></a>
+        </div>
       </article>
     </main>
     <script src="icons.js"></script>

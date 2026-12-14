@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seguidores e seguindo no GitHub | DevTrilha</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Abra o projeto com um servidor local, como o Live Server. -->
+    <script type="module" src="index.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><span aria-hidden="true">&gt;_</span> DevTrilha</div>
+        <span class="lesson">Aula 04</span>
+      </header>
+      <h1>Seguidores e seguindo</h1>
+      <p>Veja quantas pessoas seguem um perfil do GitHub e quantas contas ele acompanha.</p>
+      <form>
+        <label for="input-search">Nome de usuário do GitHub</label>
+        <input id="input-search" type="search" placeholder="Ex. octocat"
+               autocapitalize="none" spellcheck="false" autocomplete="off">
+        <button id="btn-search" type="submit">Buscar</button>
+      </form>
+      <div class="profile-results" role="status" aria-atomic="true">
+        Experimente buscar por <code>octocat</code> ou pelo seu login, sem o @.
+      </div>
+    </main>
+  </body>
+</html>

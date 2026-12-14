@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+
+body {
+  color-scheme: dark;
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #21203e, #0d1017 70%);
+  color: #f5f6fb;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 590px);
+  min-width: 0;
+  padding: clamp(20px, 5vw, 42px);
+  background: #171d2a;
+  border: 1px solid #30394c;
+  border-radius: 22px;
+  box-shadow: 0 20px 60px #0003;
+  overflow-wrap: anywhere;
+}
+
+header, .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header { justify-content: space-between; }
+.brand { font-size: 1.1rem; font-weight: 750; }
+.brand span {
+  padding: 6px;
+  border-radius: 8px;
+  color: #0d1017;
+  background: #69e7bf;
+  font: bold 1rem monospace;
+}
+.lesson { color: #c6a8ff; font: 700 0.8rem monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -0.035em; }
+h1 { margin-top: 28px; font-size: clamp(1.6rem, 5vw, 2.15rem); }
+h2 { color: #f5f6fb; font-size: 1.35rem; }
+p { margin: 10px 0 0; color: #bdc6da; }
+
+form { margin: 28px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+label { width: 100%; font-size: 0.9rem; font-weight: 600; }
+input, button { padding: 12px 16px; border-radius: 10px; font: inherit; }
+input { flex: 4 1 170px; min-width: 0; background: #0d1017; border: 1px solid #46536d; }
+input::placeholder { color: #9aa8c1; }
+button { flex: 1; background: #69e7bf; color: #0b2524; font-weight: 700; border: 0; cursor: pointer; }
+button:hover { background: #99ffdf; }
+:focus-visible { outline: 3px solid #c6a8ff; outline-offset: 3px; }
+
+.profile-results { border-top: 1px solid #30394c; padding-top: 24px; color: #bdc6da; }
+.profile-card { display: flex; gap: 18px; align-items: center; }
+.profile-avatar { width: 82px; height: 82px; object-fit: cover; border-radius: 50%; }
+.profile-info { min-width: 0; }
+a { color: #69e7bf; text-underline-offset: 4px; }
+code { color: #c6a8ff; font-size: 1em; }
+
+.profile-counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.followers, .following {
+  padding: 14px 16px;
+  background: #101520;
+  border: 1px solid #30394c;
+  border-radius: 12px;
+}
+dt { font-size: 0.875rem; font-weight: 600; }
+dd { margin: 0; font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.followers dd { color: #69e7bf; }
+.following dd { color: #c6a8ff; }
+
+@media (max-width: 440px) {
+  .profile-card { flex-direction: column; align-items: flex-start; }
+  button { flex-basis: 100%; }
+}

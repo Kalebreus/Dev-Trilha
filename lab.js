@@ -1,3 +1,4 @@
+import { formatCount } from './exemplo-modular/profileView.js'
 import {obter} from './api.js'
 const area=document.querySelector('.profile-results')
 const campo=document.querySelector('#input-search')
@@ -39,7 +40,7 @@ async function buscar(modo){
   add(area,'h2',u.name||u.login)
   if(!demo)link(area,u.html_url,'@'+u.login)
   add(area,'p',u.bio||'Sem biografia')
-  add(area,'strong',u.followers+' seguidores · '+u.following+' seguindo')
+  add(area,'strong','Seguidores: '+formatCount(u.followers)+' · Seguindo: '+formatCount(u.following))
   const status=add(area,'p','Buscando repositórios…')
   try{
    const repos=demo?(modo==='1'?[]:['mapa-estelar','meu-portfolio'].map((name,i)=>({name,language:i?'CSS':'JavaScript',stargazers_count:12-i,forks_count:3-i,subscribers_count:i+1}))):await obter(path+'/repos?type=owner&sort=created&direction=desc&per_page=10',signal)

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Exiba os dois totais no perfil e divida o JavaScript em três módulos."
+    />
+    <title>Seguidores, seguindo e refatoração | DevTrilha</title>
+    <link rel="icon" href="assets/terminal.svg" />
+    <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="busca.css" />
+    <link rel="stylesheet" href="seguidores.css" />
+    <link rel="stylesheet" href="desafio-modulos.css" />
+  </head>
+  <body data-page="seguidores">
+    <script>
+      try {
+        document.body.classList.toggle('light', localStorage.getItem('devtrilha:light') === 'true')
+      } catch {}
+    </script>
+    <a class="jump" href="#conteudo">Pular para o conteúdo</a>
+    <aside id="sidebar" aria-label="Navegação do curso">
+      <div class="brand-row">
+        <a class="brand" href="index.html"><i data-lucide="terminal" aria-hidden="true"></i>DevTrilha</a
+        ><button id="close-menu" type="button" class="icon-btn" aria-label="Fechar menu" title="Fechar menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Trilha de estudos">
+        <a data-route="index" href="index.html"
+          ><i data-lucide="layout-grid" aria-hidden="true"></i>Visão geral</a
+        >
+        <div class="nav-label">Trilha de estudos</div>
+        <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
+        ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a aria-current="page" data-route="seguidores" href="seguidores.html"
+          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
+        ><a data-route="avancado" href="avancado.html"><span class="number">06</span>Erros e limites</a>
+        <div class="nav-label">Prática e apoio</div>
+        <a data-route="lab" href="lab.html"
+          ><i data-lucide="flask-conical" aria-hidden="true"></i>Laboratório</a
+        ><a data-route="atividades" href="atividades.html"
+          ><i data-lucide="list-checks" aria-hidden="true"></i>Atividades</a
+        ><a data-route="projeto" href="projeto.html"
+          ><i data-lucide="rocket" aria-hidden="true"></i>Projeto final</a
+        ><a data-route="referencias" href="referencias.html"
+          ><i data-lucide="library-big" aria-hidden="true"></i>Referências</a
+        >
+      </nav>
+      <div class="status">
+        <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
+        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
+        <div id="count"></div>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <main>
+      <header class="top">
+        <div class="crumb">
+          <button
+            id="menu"
+            type="button"
+            class="icon-btn"
+            aria-label="Alternar menu"
+            title="Alternar menu"
+            aria-controls="sidebar"
+            aria-expanded="true"
+          >
+            <i data-lucide="panel-left" aria-hidden="true"></i></button
+          ><a href="index.html"><i data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a
+          ><i data-lucide="chevron-right" aria-hidden="true"></i><span>Seguidores</span>
+        </div>
+        <div class="tools">
+          <a href="#apoio" class="material-link" title="Material da aula" aria-label="Material da aula"
+            ><i data-lucide="folder-down" aria-hidden="true"></i>Materiais</a
+          ><button
+            id="fav"
+            type="button"
+            class="icon-btn"
+            aria-label="Favoritar aula"
+            title="Favoritar aula"
+            aria-pressed="false"
+          >
+            <i data-lucide="bookmark" aria-hidden="true"></i></button
+          ><button id="theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+            <i data-lucide="sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+      <article id="conteudo">
+        <div class="intro">
+          <div class="eyebrow">
+            Aula 04 de 06 <span>·</span> Intermediário<span>·</span>
+            <i data-lucide="clock-3" aria-hidden="true"></i> 20 min
+          </div>
+          <h1>Seguidores, seguindo e refatoração</h1>
+          <p>Exiba os dois totais no perfil e divida o JavaScript em três módulos.</p>
+        </div>
+        <div class="steps" id="etapas" role="group" aria-label="Etapas da aula">
+          <button data-step="dados" aria-pressed="true"><span>1</span>Dados</button>
+          <button data-step="cartao" aria-pressed="false"><span>2</span>Cartão</button>
+          <button data-step="modulos" aria-pressed="false"><span>3</span>Módulos</button>
+          <button data-step="fluxo" aria-pressed="false"><span>4</span>Fluxo</button>
+          <button data-step="desafio" aria-pressed="false"><span>5</span>Desafio</button>
+        </div>
+        <div class="workspace">
+          <div class="lesson-content">
+            <div data-part="dados">
+              <h2 tabindex="-1">Quem segue quem?</h2>
+              <p>
+                Quando Bia começa a seguir Lua, o total de <strong>seguidores de Lua</strong> aumenta em um.
+                Para Bia, aumenta o total de contas que ela <strong>está seguindo</strong>.
+              </p>
+              <div class="connection" aria-label="Bia segue Lua">
+                <div><span class="person">B</span><b>Bia</b><small>+1 seguindo</small></div>
+                <div class="arrow"><span>segue</span><i data-lucide="move-right" aria-hidden="true"></i></div>
+                <div>
+                  <img class="person" src="assets/lua.svg" alt="" /><b>Lua</b><small>+1 seguidor</small>
+                </div>
+              </div>
+              <p>
+                A mesma resposta da <a href="busca.html#json">busca de perfil</a> já traz os dois totais. Para
+                o perfil de Lua, <code>followers</code> conta quem a segue e <code>following</code> conta quem
+                ela segue.
+              </p>
+              <pre data-file="profileView.js">
+const seguidores = userData.followers
+const seguindo = userData.following</pre
+              >
+              <div class="hint">
+                <i data-lucide="lightbulb"></i>
+                <p>
+                  <strong>Sua vez</strong> Selecione “Zero”, abra o JSON e descubra qual campo vale 0. Volte
+                  ao perfil para conferir o rótulo.
+                </p>
+              </div>
+            </div>
+            <div data-part="cartao" hidden>
+              <h2 tabindex="-1">Coloque os números na tela</h2>
+              <p>
+                Em <code>profileView.js</code>, <code>renderProfile</code> recebe os dados e o elemento de
+                destino. Para começar, use esta versão simples dentro da função, logo após criar o cartão
+                <code>card</code>. A versão completa do projeto separa cada contador em um elemento próprio.
+              </p>
+              <pre data-file="profileView.js">
+const totais = document.createElement("p")
+const seguidores = formatCount(userData.followers)
+const seguindo = formatCount(userData.following)
+totais.textContent =
+  "Seguidores: " + seguidores +
+  " · Seguindo: " + seguindo
+card.append(totais)</pre
+              >
+              <p>
+                O valor <code>0</code> é um total válido. Se usar <code>valor || "—"</code>, o zero vira um
+                travessão. A função abaixo preserva o zero, rejeita contagens inválidas e formata
+                <code>1248</code> como <strong>1.248</strong>.
+              </p>
+              <pre data-file="profileView.js">
+const numeros = new Intl.NumberFormat("pt-BR")
+
+export function formatCount(valor) {
+  if (!Number.isSafeInteger(valor) || valor &lt; 0) {
+    return "—"
+  }
+  return numeros.format(valor)
+}</pre
+              >
+              <div class="hint">
+                <i data-lucide="flask-conical"></i>
+                <p>
+                  <strong>Sua vez</strong> Compare “Zero” com “Sem dado”. Na segunda simulação, enviamos
+                  <code>null</code> para testar uma resposta incompleta.
+                </p>
+              </div>
+            </div>
+            <div data-part="modulos" hidden>
+              <h2 tabindex="-1">Separe as responsabilidades</h2>
+              <p>
+                Na aula anterior, <code>index.js</code> cuidava do formulário, da rede e do cartão.
+                <strong>Refatorar</strong> é mudar essa organização preservando o comportamento. Primeiro faça
+                os contadores funcionarem. Depois mova uma função por vez.
+              </p>
+              <ol class="refactor">
+                <li>
+                  <strong>Extraia a consulta.</strong> Em <code>githubApi.js</code>,
+                  <code>fetchGithubUser</code> recebe o login e devolve os dados. Esse arquivo não precisa
+                  conhecer a página.
+                </li>
+                <li>
+                  <strong>Extraia a visualização.</strong> Em <code>profileView.js</code>,
+                  <code>renderProfile</code> desenha o cartão. Os rótulos e a formatação ficam aqui.
+                </li>
+                <li>
+                  <strong>Conecte os módulos.</strong> Em <code>index.js</code>, importe as duas funções e
+                  chame uma depois da outra no envio do formulário.
+                </li>
+              </ol>
+              <p>
+                No HTML, carregue apenas
+                <code>&lt;script type="module" src="./index.js"&gt;&lt;/script&gt;</code>. O navegador segue
+                os caminhos dos imports. Escreva <code>./</code>, a extensão e as maiúsculas exatamente como
+                no arquivo.
+              </p>
+              <div class="hint">
+                <i data-lucide="files"></i>
+                <p>
+                  <strong>Sua vez</strong> Explore os arquivos. Para mudar a cor de “Seguindo”, qual deles
+                  você abriria?
+                </p>
+              </div>
+            </div>
+            <div data-part="fluxo" hidden>
+              <h2 tabindex="-1">Do formulário ao cartão</h2>
+              <p>
+                <code>export</code> disponibiliza uma função. <code>import</code> permite usá-la em outro
+                módulo. As chaves indicam que estamos importando pelo nome.
+              </p>
+              <pre data-file="index.js">
+import { fetchGithubUser } from "./githubApi.js"
+import { renderProfile } from "./profileView.js"</pre
+              >
+              <p>
+                Dentro do evento <code>submit</code>, <code>await</code> espera pelos dados. Se a busca
+                falhar, a execução pula para o <code>catch</code>. A função de visualização só recebe um
+                perfil quando a consulta dá certo.
+              </p>
+              <pre data-file="index.js">
+try {
+  const userData = await fetchGithubUser(userName)
+  renderProfile(userData, profileResults)
+} catch (error) {
+  profileResults.textContent = error.message
+}</pre
+              >
+              <p>
+                No projeto completo, passamos também o <code>signal</code> de um
+                <code>AbortController</code> para cancelar a consulta anterior quando outra começar.
+              </p>
+              <div class="hint">
+                <i data-lucide="route"></i>
+                <p>
+                  <strong>Sua vez</strong> Compare os caminhos de sucesso e erro. Em qual deles
+                  <code>renderProfile</code> deixa de ser chamada?
+                </p>
+              </div>
+            </div>
+          </div>
+          <section id="preview" aria-label="Busca interativa">
+            <div class="flex preview-heading">
+              <h2><i data-lucide="square-terminal"></i>Prévia interativa</h2>
+              <div class="switch" role="group" aria-label="Visualização do resultado">
+                <button data-view="profile" aria-pressed="true">Perfil</button
+                ><button data-view="json" aria-pressed="false">JSON</button>
+              </div>
+            </div>
+            <form class="search" id="search">
+              <label for="input-search">Login do GitHub</label>
+              <div>
+                <div class="input-wrap">
+                  <i data-lucide="github"></i
+                  ><input
+                    type="search"
+                    id="input-search"
+                    placeholder="Ex. octocat"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  />
+                </div>
+                <button class="btn" id="btn-search" type="submit"><i data-lucide="search"></i>Buscar</button>
+              </div>
+            </form>
+            <div class="http"><span id="route"></span><span id="status"></span></div>
+            <div class="profile-results" aria-live="polite" aria-atomic="true"></div>
+            <div class="cases" role="group" aria-label="Exemplos simulados">
+              <span>Simular</span><button data-case="full">Padrão</button
+              ><button data-case="zero">Zero</button><button data-case="absent">Sem dado</button>
+            </div>
+          </section>
+          <section id="explorer" class="tool" hidden>
+            <div class="preview-heading">
+              <h2><i data-lucide="folder-code"></i>Arquivos do projeto</h2>
+            </div>
+            <div class="file-tabs" role="group" aria-label="Escolher arquivo">
+              <button data-source="githubApi.js">githubApi.js</button>
+              <button data-source="profileView.js">profileView.js</button>
+              <button data-source="index.js">index.js</button>
+              <button data-source="styles.css">styles.css</button>
+            </div>
+            <p class="explanation" id="file-desc" aria-live="polite"></p>
+            <div id="source-box"></div>
+            <a class="back" id="file-link" href="exemplo-modular/githubApi.js" download
+              ><i data-lucide="download"></i>Baixar arquivo</a
+            >
+          </section>
+          <section id="trace" class="tool" hidden>
+            <div class="flex preview-heading">
+              <h2><i data-lucide="workflow"></i>Simular a busca</h2>
+              <div class="switch" role="group" aria-label="Resultado da busca">
+                <button data-http="200" aria-pressed="true">Sucesso</button>
+                <button data-http="404" aria-pressed="false">Erro 404</button>
+              </div>
+            </div>
+            <p class="explanation">Escolha uma chamada para ver o que acontece naquele ponto.</p>
+            <div id="path" role="group" aria-label="Ordem das chamadas"></div>
+            <div class="inspector" aria-live="polite">
+              <small id="where"></small>
+              <code id="value"></code>
+              <p id="meaning"></p>
+            </div>
+          </section>
+        </div>
+        <section id="task" hidden>
+          <h2 tabindex="-1">Monte o perfil e organize os módulos</h2>
+          <div id="exercise"></div>
+          <div id="passed" hidden><i data-lucide="circle-check"></i>Desafio resolvido</div>
+        </section>
+        <div class="step-actions">
+          <button id="prev"><i data-lucide="arrow-left"></i>Anterior</button>
+          <span id="counter" aria-live="polite">Etapa 1 de 5</span>
+          <button class="btn" id="next"><span>Próxima etapa</span><i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="support" id="apoio" tabindex="-1">
+          <h2>Material da aula</h2>
+          <details id="arquivos" open>
+            <summary>
+              <i data-lucide="folder-down" aria-hidden="true"></i>Projeto modular para praticar
+            </summary>
+            <p>
+              Esta é a versão didática do DevTrilha, adaptada dos quatro arquivos da aula e acompanhada de um
+              HTML. Extraia o ZIP e abra a pasta no VS Code com o Live Server. Se tiver Python, também pode
+              executar <code>python -m http.server 8000</code> na pasta e acessar
+              <code>http://localhost:8000/</code>. Os módulos precisam de um servidor HTTP.
+            </p>
+            <div class="actions">
+              <a class="btn" download href="perfil-modular.zip"
+                ><i data-lucide="download"></i>Baixar projeto ZIP</a
+              >
+              <a class="secondary" target="_blank" rel="noopener" href="exemplo-modular/index.html"
+                >Abrir exemplo<i data-lucide="external-link"></i
+              ></a>
+            </div>
+            <div class="files">
+              <a class="file" download href="exemplo-modular/index.html"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>index.html<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo-modular/index.js"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>index.js<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo-modular/githubApi.js"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>githubApi.js<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo-modular/profileView.js"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>profileView.js<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i></a
+              ><a class="file" download href="exemplo-modular/styles.css"
+                ><i data-lucide="file-code-2" aria-hidden="true"></i>styles.css<i
+                  data-lucide="download"
+                  aria-hidden="true"
+                ></i
+              ></a>
+            </div>
+          </details>
+          <details id="pratica">
+            <summary><i data-lucide="list-checks"></i>Prática guiada e testes da refatoração</summary>
+            <p>
+              Você pode aplicar a mudança no <a href="busca.html#arquivos">projeto anterior</a> ou começar com
+              o ZIP desta aula. Guarde uma cópia para comparar os resultados.
+            </p>
+            <ol class="guide-list">
+              <li>
+                Pesquise o mesmo login nas duas versões. Compare foto, nome e bio. Na nova versão, confira os
+                totais com o JSON de <code>/users/{login}</code>.
+              </li>
+              <li>
+                Na aba Rede do navegador, filtre por Fetch/XHR e faça uma busca. Deve aparecer apenas uma
+                chamada à API para obter o perfil e os dois totais.
+              </li>
+              <li>
+                Em <code>styles.css</code>, mude a cor de <code>.following dd</code>. Recarregue e confira se
+                a mudança atingiu apenas o total de contas seguidas.
+              </li>
+              <li>
+                Teste a visualização sem usar a rede. Acrescente este trecho ao final do
+                <code>index.js</code> do exemplo e recarregue a página.
+              </li>
+            </ol>
+            <pre>
+renderProfile({
+  login: "perfil-teste",
+  name: "Perfil de teste",
+  avatar_url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='40' fill='teal'/%3E%3C/svg%3E",
+  bio: null,
+  followers: 0,
+  following: 1248
+}, profileResults)</pre
+            >
+            <p>
+              <strong>Resultado esperado</strong> — O cartão mostra “Sem biografia.”, 0 seguidores e 1.248 em
+              “Seguindo”. Remova o trecho depois do teste.
+            </p>
+          </details>
+          <details id="comparar">
+            <summary><i data-lucide="git-compare"></i>Como o código da aula foi adaptado</summary>
+            <p>
+              O material original escuta o clique em <code>#btn-search</code>. O exemplo usa um formulário e o
+              evento <code>submit</code> para aceitar tanto o botão quanto Enter. Se usar o HTML inicial do
+              curso, envolva o campo e o botão em um formulário e troque o tipo do botão para
+              <code>submit</code>.
+            </p>
+            <p>
+              Em <code>githubApi.js</code>, o material lança a mesma mensagem para qualquer resposta com
+              <code>ok</code> falso. O exemplo separa perfil inexistente, limite da API e falha de rede.
+            </p>
+            <p>
+              Em <code>profileView.js</code>, trocamos a interpolação de dados em <code>innerHTML</code> por
+              elementos do DOM e <code>textContent</code>. Assim, o navegador trata a biografia como texto. Em
+              <code>styles.css</code>, mantivemos <code>.profile-counters</code>, <code>.followers</code> e
+              <code>.following</code>. Os rótulos usam <code>dt</code> e os valores usam
+              <code>dd</code> dentro de uma lista de descrições.
+            </p>
+          </details>
+          <details id="fontes">
+            <summary><i data-lucide="library"></i>Documentação, livros e vídeos</summary>
+            <div class="resources">
+              <a
+                class="resource"
+                href="https://docs.github.com/pt/rest/users/users#get-a-user"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="github" aria-hidden="true"></i>
+                <div>
+                  <strong>GitHub · Dados do usuário</strong
+                  ><span>Confira followers e following na resposta de Get a user.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Módulos JavaScript</strong
+                  ><span
+                    >Aprenda a usar type="module", import e export e a testar os arquivos com um
+                    servidor.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="globe" aria-hidden="true"></i>
+                <div>
+                  <strong>MDN · Intl.NumberFormat</strong
+                  ><span>Experimente formatar contagens com a localidade pt-BR.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://braziljs.github.io/eloquente-javascript/10_modules.html#es"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>JavaScript Eloquente · Capítulo 10</strong
+                  ><span
+                    >Marijn Haverbeke explica a separação do código em módulos ES. Livro gratuito em
+                    português.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://braziljs.github.io/eloquente-javascript/04_data.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="book-open" aria-hidden="true"></i>
+                <div>
+                  <strong>JavaScript Eloquente · Capítulo 4</strong
+                  ><span>Revise como acessar propriedades de objetos, como userData.followers.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://youtu.be/Z_ZKGX8-lPw"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Erick Wendel · Qual é a dos ECMAScript Modules?</strong
+                  ><span
+                    >Aula em português sobre módulos ES na web e as diferenças em relação ao CommonJS.</span
+                  >
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i></a
+              ><a
+                class="resource"
+                href="https://www.youtube.com/origamid"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i data-lucide="youtube" aria-hidden="true"></i>
+                <div>
+                  <strong>Origamid · Canal no YouTube</strong
+                  ><span>Aprofunde seus estudos de JavaScript e manipulação do DOM.</span>
+                </div>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i
+              ></a>
+            </div>
+            <a class="back" href="referencias.html">Toda a biblioteca<i data-lucide="arrow-right"></i></a>
+          </details>
+          <details id="notas">
+            <summary>
+              <i data-lucide="notebook-pen" aria-hidden="true"></i>Minhas anotações e avaliação
+            </summary>
+            <p>Suas anotações e sua avaliação ficam apenas neste navegador.</p>
+            <label for="note">Comentários sobre a aula</label
+            ><textarea id="note" rows="4" placeholder="O que aprendi? Que dúvida quero rever?"></textarea>
+            <div class="flex">
+              <div class="stars" role="group" aria-label="Avaliar aula">
+                <button class="star" type="button" data-star="1" aria-label="1 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="2" aria-label="2 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="3" aria-label="3 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="4" aria-label="4 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i></button
+                ><button class="star" type="button" data-star="5" aria-label="5 de 5" aria-pressed="false">
+                  <i data-lucide="star" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="saved" role="status"></span>
+            </div>
+          </details>
+        </div>
+        <footer class="lesson-nav">
+          <a class="back" href="busca.html"
+            ><i data-lucide="arrow-left" aria-hidden="true"></i>Busca de perfis</a
+          >
+          <div class="actions">
+            <a id="skip" href="intermediario.html">Avançar sem concluir</a
+            ><button class="btn" id="done" data-next="intermediario.html">
+              Concluir e avançar <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <script src="icons.js"></script>
+    <script src="site.js"></script>
+    <script type="module" src="seguidores.js"></script>
+  </body>
+</html>

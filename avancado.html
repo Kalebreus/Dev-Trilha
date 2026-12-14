@@ -30,11 +30,12 @@
         <div class="nav-label">Trilha de estudos</div>
         <a data-route="plano" href="plano.html"><span class="number">01</span>Planejamento</a
         ><a data-route="basico" href="basico.html"><span class="number">02</span>Fundamentos</a
-        ><a data-route="busca" href="busca.html"
-          ><span class="number">03</span>Busca de perfis<span class="dot" title="Nova aula"></span></a
-        ><a data-route="intermediario" href="intermediario.html"><span class="number">04</span>Repositórios</a
+        ><a data-route="busca" href="busca.html"><span class="number">03</span>Busca de perfis</a
+        ><a data-route="seguidores" href="seguidores.html"
+          ><span class="number">04</span>Seguidores<span class="dot" title="Nova aula"></span></a
+        ><a data-route="intermediario" href="intermediario.html"><span class="number">05</span>Repositórios</a
         ><a aria-current="page" data-route="avancado" href="avancado.html"
-          ><span class="number">05</span>Erros e limites</a
+          ><span class="number">06</span>Erros e limites</a
         >
         <div class="nav-label">Prática e apoio</div>
         <a data-route="lab" href="lab.html"
@@ -49,7 +50,7 @@
       </nav>
       <div class="status">
         <div class="flex"><strong>Seu progresso</strong><b id="percent"></b></div>
-        <progress aria-label="Aulas concluídas" max="5" value="0"></progress>
+        <progress aria-label="Aulas concluídas" max="6" value="0"></progress>
         <div id="count"></div>
       </div>
     </aside>
@@ -87,7 +88,7 @@
       </header>
       <article id="conteudo">
         <div class="intro">
-          <div class="eyebrow">Aula 05 de 05 <span>·</span> Avançado</div>
+          <div class="eyebrow">Aula 06 de 06 <span>·</span> Avançado</div>
           <h1>Erros e buscas simultâneas</h1>
           <p>Lide com limites de uso e respostas fora de ordem.</p>
         </div>
@@ -144,9 +145,10 @@ async function consultar(url) {
             <summary>Ver exemplo em JavaScript</summary>
             <pre>
 for (let i = 0; i &lt; repos.length; i += 3) {
+  if (signal.aborted) return
   const lote = repos.slice(i, i + 3)
   const resultados = await Promise.allSettled(
-    lote.map(r =&gt; obter(&quot;/repos/&quot; + r.full_name))
+    lote.map(r =&gt; fetchDetails(r.full_name, signal))
   )
   resultados.forEach((res, j) =&gt; console.log(lote[j].name, res.value?.subscribers_count ?? &quot;—&quot;))
 }</pre

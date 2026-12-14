@@ -29,7 +29,14 @@ const storage = (() => {
   const all = (sel) => [...document.querySelectorAll(sel)]
   const { get, save } = storage
   const page = document.body.dataset.page
-  const keys = { plano: '1', basico: '2', busca: 'busca', intermediario: '3', avancado: '4' }
+  const keys = {
+    plano: '1',
+    basico: '2',
+    busca: 'busca',
+    seguidores: 'seguidores',
+    intermediario: '3',
+    avancado: '4',
+  }
   const lessons = Object.keys(keys)
   const done = (name) => get(keys[name]) === '1'
   const favorite = (name) => get('fav:' + name) === 'true'
