@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Básico | DevTrilha</title><link rel="stylesheet" href="style.css"><body><aside><a class="brand" href="index.html"><i data-lucide="terminal"></i>DevTrilha</a><nav><small>Curso</small><a class="" href="index.html"><i data-lucide="layout-dashboard"></i>Visão geral</a><a class="" href="plano.html"><i data-lucide="map"></i>Planejamento</a><a class="active" href="basico.html"><i data-lucide="braces"></i>Básico</a><a class="" href="intermediario.html"><i data-lucide="blocks"></i>Intermediário</a><a class="" href="avancado.html"><i data-lucide="layers"></i>Avançado</a><small>Prática</small><a class="" href="lab.html"><i data-lucide="flask-conical"></i>Laboratório</a><a class="" href="atividades.html"><i data-lucide="list-checks"></i>Atividades</a><a class="" href="projeto.html"><i data-lucide="rocket"></i>Projeto final</a><small>Materiais</small><a class="" href="referencias.html"><i data-lucide="library"></i>Referências</a></nav><div class="status">Seu progresso <b id="percent"></b><progress max="4"></progress><div id="count"></div></div></aside><main><header><strong><i data-lucide="github"></i> GitHub / Básico</strong><button id="theme" aria-label="Alternar tema"><i data-lucide="sun"></i></button></header><article><small>JavaScript • Básico</small><h1>Do formulário ao perfil</h1><p>Conecte o HTML à API usando eventos, fetch e async/await.</p><section><h2>O caminho do dado</h2><p>O arquivo inicial já contém <code>#input-search</code>, <code>#btn-search</code> e <code>.profile-results</code>. O símbolo # identifica um id e o ponto identifica uma classe. Crie main.js ao lado do HTML e carregue-o com <code>&lt;script type="module" src="./main.js"&gt;&lt;/script&gt;</code>. Módulos aguardam a leitura do HTML.</p><details><summary>Ver exemplo em JavaScript</summary><pre>const campo = document.querySelector(&quot;#input-search&quot;)
+const saida = document.querySelector(&quot;.profile-results&quot;)
+document.querySelector(&quot;#btn-search&quot;).onclick = buscar
+campo.onkeydown = evento =&gt; {
+  if (evento.key === &quot;Enter&quot;) buscar()
+}</pre></details></section><section><h2>Espere a resposta</h2><p>Um login identifica uma conta. O nome de exibição pode se repetir. fetch devolve uma promessa. O primeiro await espera os cabeçalhos e o segundo espera a leitura do JSON, que vira um objeto JavaScript. Um 404 ainda é uma resposta HTTP, por isso testamos o status. Acrescente esta função ao mesmo arquivo.</p><details><summary>Ver exemplo em JavaScript</summary><pre>async function buscar() {
+  const login = campo.value.trim()
+  if (!login) return saida.textContent = &quot;Digite um login&quot;
+  saida.textContent = &quot;Buscando…&quot;
+  try {
+    const r = await fetch(&quot;https://api.github.com/users/&quot; + encodeURIComponent(login))
+    if (r.status === 404) throw Error(&quot;Conta não encontrada&quot;)
+    if (!r.ok) throw Error(&quot;HTTP &quot; + r.status)
+    const u = await r.json()
+    saida.textContent = u.name || u.login
+  } catch (erro) { saida.textContent = erro.message }
+}</pre></details></section><section><h2>Monte o cartão</h2><p>Troque a atribuição do nome pelo trecho abaixo. followers conta quem segue a pessoa. following conta quem ela segue. textContent trata a bio como texto, mesmo quando contém tags HTML.</p><details><summary>Ver exemplo em JavaScript</summary><pre>const foto = document.createElement(&quot;img&quot;)
+foto.src = u.avatar_url
+foto.alt = u.login
+foto.width = 90
+saida.replaceChildren(foto, u.name || u.login, &quot; · &quot;, u.bio || &quot;Sem bio&quot;, &quot; · Seguidores &quot;, String(u.followers), &quot; · Seguindo &quot;, String(u.following))</pre></details></section><button class="btn" id="done">Concluir e avançar →</button></article></main><script src="icons.js"></script><script>const page=2,urls=['index.html', 'plano.html', 'basico.html', 'intermediario.html', 'avancado.html', 'lab.html', 'atividades.html', 'projeto.html', 'referencias.html']</script><script src="site.js"></script></body></html>
